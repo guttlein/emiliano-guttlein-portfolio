@@ -1,0 +1,36 @@
+## Problema
+
+Mostrar cómo podría ser el sitio de Óptica Mutual, una óptica de barrio de Río Cuarto: explicar visualmente el producto (armazón, antirreflejo, capas del cristal) y permitir armar un pedido que se cierra por WhatsApp, **sin backend ni costo de infraestructura** y sin que el 3D castigue la carga en mobile.
+
+<Todo>TODO: contexto comercial (¿propuesta a un cliente?, ¿se presentó o se aceptó?) — no surge del repositorio.</Todo>
+
+## Qué hace
+
+- Hero con anteojos 3D que viajan con el scroll y se despiezan en una vista explotada con anotaciones de cada pieza.
+- Lente antirreflejo en WebGL2 que se arrastra con mouse, touch o flechas del teclado y compara el cristal con y sin tratamiento.
+- Sección "capas del cristal": seis capas que se separan con el scroll (pin + scrub en desktop).
+- Tienda con filtros sincronizados con la URL, detalle con transición de imagen compartida (View Transitions) y pedido que arma el mensaje de WhatsApp.
+- Admin demo mobile-first con datos persistidos en `localStorage`.
+
+## Decisiones técnicas
+
+1. **3D con "facade".** Se muestra un póster webp del mismo render y three.js/R3F se carga en un chunk aparte recién con la primera interacción, para no pagar CPU en mobiles lentos.
+2. **WebGL2 propio para el lente.** Módulo imperativo con shaders escritos a mano, montado desde React con un handle `setActive`/`destroy`, que se carga después de `load` y al acercarse al viewport.
+3. **Estado de animación fuera de React.** El scroll y la escena 3D comparten un objeto mutable leído por frame, sin re-renders.
+4. **Un solo reloj para el movimiento.** Lenis y ScrollTrigger corren en el ticker de GSAP; todo se apaga con `prefers-reduced-motion` y hay fallback completo sin WebGL2.
+5. **Marca en un único archivo.** Un plugin propio de Vite inyecta los colores como variables CSS en el `<head>` antes del JS (sin flash de color) y Tailwind 4 los consume con `@theme inline`.
+6. **Sin backend a propósito.** Zustand + `persist` para catálogo, carrito y sesión; el pedido sale como mensaje prearmado por `wa.me`.
+7. **URL como fuente de verdad** de los filtros de la tienda: atrás/adelante funcionan y los valores inválidos se ignoran.
+8. **Accesibilidad**: skip link, `:focus-visible`, `role="status"` para anuncios y paleta con contrastes AA documentados.
+
+## Resultado
+
+Demo en vivo, con los datos reales del comercio, en [optica-mutual.vercel.app](https://optica-mutual.vercel.app). Según el README del proyecto (Lighthouse mobile, **auto-reportado**): Performance 88–94, Accesibilidad 100 y Buenas prácticas 100 en las rutas principales.
+
+<Todo>TODO: verificar las métricas de Lighthouse con una corrida propia y agregar capturas.</Todo>
+
+## Pendientes
+
+- Reemplazar los anteojos procedurales por el modelo `.glb` (el pipeline `gltf-transform` ya está preparado).
+- Sumar tests, ESLint y CI.
+- Prerender/SSR para tener Open Graph y metadatos por ruta.

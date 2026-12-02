@@ -1,0 +1,160 @@
+{
+  "name": "Emiliano Guttlein",
+  "role": "Senior Frontend / Full Stack Engineer",
+  "location": "Río Cuarto, Córdoba, Argentina",
+  "stack": ["React", "React Native", "TypeScript", "Node.js"],
+  "summary": {
+    "en": "Frontend-focused Full Stack Engineer with 9+ years in software development, including 5 years building web and mobile products with React, React Native and TypeScript for fintech, telecom and entertainment clients. Cut Claro Pay’s app initial load from 30s to 7s and led its migration from Expo to the React Native bare workflow. Backend experience with Node.js/Express, Ruby on Rails and Java. Currently at Fudo (restaurant SaaS and fintech), building features with React, TypeScript and Angular.",
+    "es": "Full Stack Engineer con foco en frontend y más de 9 años en desarrollo de software, 5 de ellos construyendo productos web y mobile con React, React Native y TypeScript para clientes de fintech, telecomunicaciones y entretenimiento. Bajé la carga inicial de la app de Claro Pay de 30 s a 7 s y lideré su migración de Expo al workflow bare de React Native. Experiencia backend con Node.js/Express, Ruby on Rails y Java. Hoy en Fudo (SaaS para restaurantes y fintech), desarrollando features con React, TypeScript y Angular."
+  },
+  "stats": [
+    { "value": "9+", "label": { "es": "años en desarrollo de software", "en": "years in software development" } },
+    { "value": "30s→7s", "label": { "es": "carga inicial de la app de Claro Pay", "en": "Claro Pay app initial load" } },
+    { "value": "3", "label": { "es": "clientes con frontend liderado (Claro Pay, K4Connect, AMC Networks)", "en": "clients with frontend led (Claro Pay, K4Connect, AMC Networks)" } }
+  ],
+  "contact": {
+    "email": "emilianog09@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/emiliano-guttlein/",
+    "github": "https://github.com/guttlein",
+    "cv": "/cv-emiliano-guttlein.pdf"
+  },
+  "experience": [
+    {
+      "company": "Fudo",
+      "role": "Software Developer",
+      "mode": { "es": "Remoto", "en": "Remote" },
+      "start": "2025-11",
+      "end": null,
+      "description": {
+        "en": "Restaurant management SaaS and fintech platform operating in Argentina, Chile, Mexico and Brazil.",
+        "es": "SaaS de gestión para restaurantes y plataforma fintech que opera en Argentina, Chile, México y Brasil."
+      },
+      "highlights": {
+        "en": [
+          "Built core product features with React, TypeScript and Angular.",
+          "Integrated REST and JSON:API endpoints through reusable React hooks.",
+          "Improved accessibility and responsiveness; contributed to design system components.",
+          "Shipped backend improvements in Ruby.",
+          "Wrote automated tests with Jest and React Testing Library."
+        ],
+        "es": [
+          "Desarrollo de features centrales del producto con React, TypeScript y Angular.",
+          "Integración de endpoints REST y JSON:API mediante hooks de React reutilizables.",
+          "Mejoras de accesibilidad y responsive; aportes a componentes del design system.",
+          "Mejoras de backend en Ruby.",
+          "Tests automatizados con Jest y React Testing Library."
+        ]
+      },
+      "stack": ["React", "TypeScript", "Angular", "JSON:API", "Ruby", "Jest", "React Testing Library"]
+    },
+    {
+      "company": "Kinamic",
+      "role": "Senior Frontend Developer",
+      "mode": { "es": "Remoto · Montevideo, Uruguay", "en": "Remote · Montevideo, Uruguay" },
+      "start": "2025-03",
+      "end": "2025-11",
+      "description": null,
+      "highlights": {
+        "en": [
+          "Developed web and mobile apps for a U.S. client using React and React Native.",
+          "Integrated REST and GraphQL APIs through reusable hooks.",
+          "Shipped backend improvements with Node.js and Express.",
+          "Covered features with automated tests using Jest and React Testing Library."
+        ],
+        "es": [
+          "Desarrollo de apps web y mobile para un cliente de EE. UU. con React y React Native.",
+          "Integración de APIs REST y GraphQL mediante hooks reutilizables.",
+          "Mejoras de backend con Node.js y Express.",
+          "Cobertura de features con tests automatizados en Jest y React Testing Library."
+        ]
+      },
+      "stack": ["React", "React Native", "GraphQL", "Node.js", "Express", "Jest"]
+    },
+    {
+      "company": "GlobalLogic",
+      "role": "Senior Software Development Engineer",
+      "mode": { "es": "Remoto", "en": "Remote" },
+      "start": "2022-10",
+      "end": "2025-03",
+      "description": null,
+      "highlights": {
+        "en": [
+          "Led frontend development for Claro Pay, K4Connect and AMC Networks with React and React Native.",
+          "Cut Claro Pay’s app initial load from 30s to 7s through optimized rendering and lazy resource loading.",
+          "Migrated the app from a legacy Expo setup to the React Native bare workflow, improving performance, reducing bundle size and enabling native integrations.",
+          "Designed a shared-component frontend architecture using Next.js for web and React Native for mobile.",
+          "Managed global state with Redux Toolkit and Context API; introduced Zustand for new modules.",
+          "Set up CI/CD with GitHub Actions and worked with Design (Figma) and QA to ship accessible releases.",
+          "Mentored developers on the frontend team."
+        ],
+        "es": [
+          "Lideré el desarrollo frontend de Claro Pay, K4Connect y AMC Networks con React y React Native.",
+          "Bajé la carga inicial de la app de Claro Pay de 30 s a 7 s optimizando el render y con carga diferida de recursos.",
+          "Migré la app de un setup legacy de Expo al workflow bare de React Native: mejor performance, bundle más chico e integraciones nativas.",
+          "Diseñé una arquitectura de componentes compartidos con Next.js para web y React Native para mobile.",
+          "Estado global con Redux Toolkit y Context API; introduje Zustand en los módulos nuevos.",
+          "Armé CI/CD con GitHub Actions y trabajé con Diseño (Figma) y QA para publicar releases accesibles.",
+          "Mentoría a desarrolladores del equipo frontend."
+        ]
+      },
+      "stack": ["React", "React Native", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "GraphQL", "GitHub Actions"]
+    },
+    {
+      "company": "GlobalLogic",
+      "role": "Software Development Engineer",
+      "mode": { "es": "Remoto", "en": "Remote" },
+      "start": "2021-09",
+      "end": "2022-10",
+      "description": null,
+      "highlights": {
+        "en": ["Developed React and React Native features using React Hooks, Apollo GraphQL and REST APIs."],
+        "es": ["Desarrollo de features en React y React Native con React Hooks, Apollo GraphQL y APIs REST."]
+      },
+      "stack": ["React", "React Native", "Apollo GraphQL", "REST"]
+    },
+    {
+      "company": "devias.ar",
+      "role": "Frontend Developer",
+      "mode": { "es": "Remoto", "en": "Remote" },
+      "start": "2017-01",
+      "end": "2021-09",
+      "description": null,
+      "highlights": {
+        "en": [
+          "Built dynamic web interfaces with JavaScript and Ruby on Rails.",
+          "Improved frontend performance and modularized legacy code.",
+          "Integrated Rails APIs with modern JavaScript, improving data consistency and UX.",
+          "Helped migrate the frontend to React.js, improving maintainability and code standards."
+        ],
+        "es": [
+          "Interfaces web dinámicas con JavaScript y Ruby on Rails.",
+          "Mejoras de performance frontend y modularización de código legacy.",
+          "Integración de APIs de Rails con JavaScript moderno, mejorando la consistencia de datos y la UX.",
+          "Participé en la migración del frontend a React.js, mejorando la mantenibilidad y los estándares de código."
+        ]
+      },
+      "stack": ["JavaScript", "Ruby on Rails", "React"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad Nacional de Río Cuarto",
+      "degree": { "en": "Computer Science Analyst", "es": "Analista en Ciencias de la Computación" },
+      "start": "2011",
+      "end": "2018"
+    }
+  ],
+  "certifications": [
+    { "name": "Back End en Java", "issuer": "Digital House", "date": "2025-03", "url": null },
+    { "name": "Programación Orientada a Objetos en Java", "issuer": "Digital House", "date": "2025-01", "url": null },
+    { "name": "English, Verified by Talently", "issuer": "Talently", "date": "2023-11", "url": "https://talently.tech/certification/84b7e185-4d8a-4319-a75c-fb78f1b76256" },
+    { "name": "Node: De cero a experto", "issuer": "Udemy", "date": "2023-10", "url": "https://ude.my/UC-0aa8ba29-5bef-4d10-a7c2-da1bc24aba50/" },
+    { "name": "React Testing Library", "issuer": "Udemy", "date": "2022-12", "url": "https://globallogic.udemy.com/certificate/UC-b52f5b33-6743-4412-94c5-bcccb2116ba6/" },
+    { "name": "Webpack 4: Beyond the Basics", "issuer": "Udemy", "date": "2022-08", "url": "https://globallogic.udemy.com/certificate/UC-ce2947c4-1945-4cef-9ed4-647856a79107/" },
+    { "name": "TypeScript: De cero a experto", "issuer": "Udemy", "date": "2022-03", "url": "https://ude.my/UC-a01047cb-a1f7-4390-b788-f5a650fb3dc5" }
+  ],
+  "languages": [
+    { "name": { "es": "Español", "en": "Spanish" }, "level": { "es": "Nativo", "en": "Native" } },
+    { "name": { "es": "Inglés", "en": "English" }, "level": { "es": "Profesional (verificado por Talently)", "en": "Professional working proficiency (verified by Talently)" } }
+  ]
+}

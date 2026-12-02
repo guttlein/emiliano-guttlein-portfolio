@@ -1,0 +1,43 @@
+## Problem
+
+Diablo IV and Diablo Immortal players usually jump between several sites to plan and compare builds, track their gear, read guides and patch notes, and check the map. Nephalem Codex brings all of that into one place, without being "just a builder".
+
+<Todo>TODO: confirm the project's motivation and target audience.</Todo>
+
+> Fan project, not affiliated with Blizzard Entertainment.
+
+## What it does
+
+- Build calculator with 8 gear slots and a skill picker laid out on the real skill-tree geometry.
+- Paragon board viewer with the real grid for all 8 classes.
+- Comparator that explains *why* a build wins (offense/defense, 5% equivalence threshold).
+- Tier list with an indexable URL per build, markdown guides and news.
+- Interactive Sanctuary map: 348 locations in SVG with filters, search, zoom and per-user progress.
+- Gear tracker and saved builds behind login (Supabase Auth). English/Spanish i18n.
+
+## Technical decisions
+
+1. **Editable content with a static fallback.** Game content lives in Supabase as `(id, data jsonb)` rows editable from an admin panel, with JSON snapshots as a fallback for working without a backend.
+2. **Security in the database.** Supabase RLS policies are the real control; the client-side admin check is UX only.
+3. **From views to real routes.** Moved from React state to React Router routes so every build and guide is indexable and shareable, with per-route meta tags (no react-helmet), JSON-LD and a sitemap generated in `postbuild`.
+4. **Pure, tested stats engine.** Calculation logic is UI-free TypeScript, covered by Vitest tests.
+5. **Human-in-the-loop ingestion.** Deno Edge Functions scheduled with `pg_cron` drop candidates into `pending_*` queues that are reviewed before publishing.
+6. **Zero-cost AI.** OpenAI was tried for patch-note summaries, reverted, and replaced with Gemini's free tier.
+7. **Performance.** Route-level code splitting with `React.lazy` and separate vendor chunks for better caching across deploys.
+8. **Home-made i18n** with no dependencies: dot-path lookup with English fallback.
+
+## How it was built
+
+79 commits and 55 pull requests in 9 days (July 12–20, 2026). Development was AI-assisted (Claude), with every change merged through a PR.
+
+## Outcome
+
+Live on Vercel. The sitemap publishes 5 builds, 8 guides and 1 news post.
+
+<Todo>TODO: usage metrics (traffic, registered users) and screenshots.</Todo>
+
+## Next steps
+
+- Version the Supabase schema (migrations, RLS and cron) inside the repo.
+- CI with ESLint and the Vitest suite; turn on TypeScript `strict`.
+- Better accessibility (labels on icon buttons, `prefers-reduced-motion`) and prerendering for non-JS crawlers.

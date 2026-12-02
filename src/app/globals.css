@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* "Signal over noise": paper, ink and one signal red. Contrast on paper: ink 16:1, muted 6.7:1, accent 5:1 (AA). */
+@theme {
+  --color-paper: #f2efe8;
+  --color-paper-2: #e9e4d9;
+  --color-ink: #141414;
+  --color-muted: #57534c;
+  --color-rule: #cfc8b8;
+  --color-accent: #c2261b;
+  --color-todo: #fde9a8;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  /* Fine paper grain; static, so it never repaints on scroll. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .skip {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-paper;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .kicker {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted;
+  }
+  .link-mono {
+    @apply font-mono text-sm uppercase tracking-wider underline-offset-4 hover:text-accent hover:underline;
+  }
+  .chip {
+    @apply inline-block border border-rule px-2 py-0.5 font-mono text-xs text-ink;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center gap-2 border border-ink px-5 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper;
+  }
+  .btn-solid {
+    @apply bg-ink text-paper hover:bg-accent hover:border-accent;
+  }
+  .todo {
+    @apply inline-block border border-dashed border-ink bg-todo px-2 py-0.5 font-mono text-xs text-ink;
+  }
+  .cursor {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* Case-study typography (MDX). */
+  .case h2 {
+    @apply mt-14 mb-4 border-t border-rule pt-6 font-mono text-sm uppercase tracking-[0.18em] text-accent;
+  }
+  .case p,
+  .case li {
+    @apply max-w-prose text-lg leading-relaxed;
+  }
+  .case p {
+    @apply mb-4;
+  }
+  .case ul,
+  .case ol {
+    @apply mb-4 space-y-2 pl-5;
+  }
+  .case ul {
+    @apply list-[square];
+  }
+  .case ol {
+    @apply list-decimal;
+  }
+  .case li::marker {
+    @apply font-mono text-accent;
+  }
+  .case code {
+    @apply bg-paper-2 px-1 font-mono text-[0.85em];
+  }
+  .case blockquote {
+    @apply my-6 border-l-2 border-accent pl-4 font-mono text-sm text-muted;
+  }
+  .case strong {
+    @apply font-semibold;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Scroll-driven reveal, CSS only (progressive enhancement, skipped with reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .timeline-progress {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 60%;
+      transform-origin: top;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor {
+    animation: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@keyframes grow {
+  from {
+    scale: 1 0;
+  }
+}

@@ -1,0 +1,36 @@
+## Problem
+
+Show what the website of Óptica Mutual, a neighborhood optician in Río Cuarto, could look like: explain the product visually (frame, anti-glare coating, lens layers) and let visitors build an order that closes over WhatsApp — **with no backend or infrastructure cost**, and without 3D hurting load times on mobile.
+
+<Todo>TODO: business context (a pitch to a client? was it presented or accepted?) — not in the repository.</Todo>
+
+## What it does
+
+- Hero with 3D glasses that travel with the scroll and explode into an annotated view of each part.
+- WebGL2 anti-glare lens you can drag with mouse, touch or arrow keys, comparing coated vs. uncoated glass.
+- "Lens layers" section: six layers that separate on scroll (pin + scrub on desktop).
+- Shop with filters synced to the URL, product detail with a shared-element image transition (View Transitions), and an order that builds the WhatsApp message.
+- Mobile-first demo admin with data persisted in `localStorage`.
+
+## Technical decisions
+
+1. **3D behind a facade.** A webp poster of the same render is shown first; three.js/R3F loads in a separate chunk only after the first interaction, so slow phones don't pay the CPU cost.
+2. **Hand-written WebGL2 for the lens.** An imperative module with custom shaders, mounted from React through a `setActive`/`destroy` handle, loaded after `load` and when approaching the viewport.
+3. **Animation state outside React.** Scroll and the 3D scene share a mutable object read every frame — no re-renders.
+4. **One clock for motion.** Lenis and ScrollTrigger run on GSAP's ticker; everything turns off with `prefers-reduced-motion`, with a full fallback when WebGL2 is missing.
+5. **Brand in a single file.** A custom Vite plugin injects colors as CSS variables into `<head>` before JS runs (no color flash) and Tailwind 4 consumes them via `@theme inline`.
+6. **No backend, on purpose.** Zustand + `persist` for catalog, cart and session; the order goes out as a prefilled `wa.me` message.
+7. **URL as the source of truth** for shop filters: back/forward work and invalid values are ignored.
+8. **Accessibility**: skip link, `:focus-visible`, `role="status"` announcements and a palette with documented AA contrast.
+
+## Outcome
+
+Live demo with the shop's real data at [optica-mutual.vercel.app](https://optica-mutual.vercel.app). According to the project README (mobile Lighthouse, **self-reported**): Performance 88–94, Accessibility 100 and Best Practices 100 on the main routes.
+
+<Todo>TODO: verify the Lighthouse numbers with an independent run and add screenshots.</Todo>
+
+## Next steps
+
+- Replace the procedural glasses with the `.glb` model (the `gltf-transform` pipeline is already in place).
+- Add tests, ESLint and CI.
+- Prerender/SSR to get Open Graph and per-route metadata.

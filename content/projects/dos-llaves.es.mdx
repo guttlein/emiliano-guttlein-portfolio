@@ -1,0 +1,41 @@
+## Problema
+
+Buscar alquiler en Argentina implica mucho ida y vuelta y exponer datos personales antes de tiempo. Dos llaves propone un flujo tipo Tinder donde inquilino y propietario **se habilitan mutuamente a medida que avanza el interés**: datos del inquilino, chat y, al final, la dirección exacta. El propietario paga una suscripción mensual.
+
+<Todo>TODO: origen del proyecto (propio, cliente, ejercicio) y si tuvo usuarios reales.</Todo>
+
+## Qué hace
+
+- Doble rol inquilino/propietario con onboarding y tabs según el rol activo.
+- Deck de swipe con Gesture Handler + Reanimated (pan, rotación, umbral, springs).
+- Like → match pendiente → el propietario acepta → celebración de match en tiempo real.
+- Chat por match que advierte antes de compartir teléfono, email o links.
+- Visitas: la dirección exacta se revela solo con la visita confirmada.
+- Suscripción del propietario con MercadoPago (3 planes, trial, webhook de estados).
+- Push notifications de Expo para matches y mensajes.
+
+## Decisiones técnicas
+
+1. **La privacidad vive en la base, no en la UI.** RLS en todas las tablas; los datos sensibles del inquilino solo los ve el propietario que recibió su like.
+2. **Dirección exacta revocada a nivel columna** y expuesta solo por una RPC `SECURITY DEFINER` que exige visita confirmada.
+3. **Matches creados por trigger.** El cliente no puede insertar matches; `matched_at` se sella del lado del servidor.
+4. **Pagos sin confiar en el cliente.** El token de MercadoPago vive en una Edge Function y el precio se recalcula desde `plan_id`. El webhook siempre responde 200 y re-consulta el recurso a la API de MercadoPago en vez de confiar en el body.
+5. **Trial propio.** Preapproval no maneja `free_trial` de forma consistente, así que el trial se resuelve con fechas propias y secrets ajustables sin redeploy.
+6. **Un solo Tabs navigator** con `href: null` según el rol, para no duplicar rutas ni desmontar al cambiar de rol.
+7. **Robustez nativa.** Guard para no montar el mapa en Android sin API key (crash nativo que React no puede capturar) y topics de Realtime únicos por montaje para evitar una carrera de `subscribe()`.
+8. **E2E con Maestro** sobre los flujos principales; uno de esos tests encontró un bug real de RLS que se corrigió con una migración.
+9. **Build en la nube con EAS**, sin depender de Xcode local.
+
+## Cómo se trabajó
+
+18 commits entre el 22 y el 27 de julio de 2026, con desarrollo asistido por IA (Claude).
+
+## Resultado
+
+MVP funcional con los flujos de inquilino y propietario cubiertos por 3 flujos E2E. Sin publicación en stores. Fuera de alcance del MVP: contrato, firma electrónica y KYC real.
+
+## Pendientes
+
+- Llevar a la base (RLS) las reglas de visitas y verificación de perfil que hoy se validan en la app.
+- Aplicar los límites por plan y la pausa de propiedades por falta de pago.
+- Tests unitarios y CI; terminar el rebrand (ícono y splash propios).

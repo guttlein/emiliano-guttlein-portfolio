@@ -1,0 +1,630 @@
+{
+  "languages": [
+    {
+      "name": "TypeScript",
+      "percent": 84.02
+    },
+    {
+      "name": "HTML",
+      "percent": 5.92
+    },
+    {
+      "name": "JavaScript",
+      "percent": 5
+    },
+    {
+      "name": "CSS",
+      "percent": 3.25
+    }
+  ],
+  "groups": [
+    {
+      "name": {
+        "es": "Lenguajes",
+        "en": "Languages"
+      },
+      "items": [
+        {
+          "name": "TypeScript",
+          "projects": [
+            "optica-3d",
+            "dos-llaves",
+            "nephalem-codex"
+          ],
+          "companies": [
+            "Fudo",
+            "GlobalLogic"
+          ],
+          "otherRepos": 6,
+          "cv": true
+        },
+        {
+          "name": "JavaScript",
+          "projects": [
+            "dos-llaves",
+            "nephalem-codex"
+          ],
+          "companies": [
+            "devias.ar"
+          ],
+          "otherRepos": 9,
+          "cv": true
+        },
+        {
+          "name": "CSS",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 6,
+          "cv": true
+        },
+        {
+          "name": "HTML",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 5,
+          "cv": true
+        },
+        {
+          "name": "PLpgSQL",
+          "projects": [
+            "dos-llaves"
+          ],
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Ruby",
+          "companies": [
+            "Fudo"
+          ],
+          "cv": true
+        },
+        {
+          "name": "SCSS",
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Java",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Frontend",
+        "en": "Frontend"
+      },
+      "items": [
+        {
+          "name": "React",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex",
+            "dos-llaves"
+          ],
+          "companies": [
+            "Fudo",
+            "Kinamic",
+            "GlobalLogic",
+            "devias.ar"
+          ],
+          "otherRepos": 5,
+          "cv": true
+        },
+        {
+          "name": "React Router",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 2
+        },
+        {
+          "name": "Next.js",
+          "companies": [
+            "GlobalLogic"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "Angular",
+          "companies": [
+            "Fudo"
+          ],
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Mobile",
+        "en": "Mobile"
+      },
+      "items": [
+        {
+          "name": "React Native",
+          "projects": [
+            "dos-llaves"
+          ],
+          "companies": [
+            "Kinamic",
+            "GlobalLogic"
+          ],
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Expo",
+          "projects": [
+            "dos-llaves"
+          ],
+          "companies": [
+            "GlobalLogic"
+          ],
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Expo Router",
+          "projects": [
+            "dos-llaves"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": "Reanimated + Gesture Handler",
+          "projects": [
+            "dos-llaves"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": "EAS Build",
+          "projects": [
+            "dos-llaves"
+          ]
+        },
+        {
+          "name": "React Navigation",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Estado y datos",
+        "en": "State & data"
+      },
+      "items": [
+        {
+          "name": "Zustand",
+          "projects": [
+            "optica-3d",
+            "dos-llaves"
+          ],
+          "companies": [
+            "GlobalLogic"
+          ],
+          "cv": true
+        },
+        {
+          "name": "Context API",
+          "projects": [
+            "nephalem-codex"
+          ],
+          "companies": [
+            "GlobalLogic"
+          ],
+          "cv": true
+        },
+        {
+          "name": "REST",
+          "companies": [
+            "Fudo",
+            "Kinamic",
+            "GlobalLogic",
+            "devias.ar"
+          ],
+          "cv": true
+        },
+        {
+          "name": "GraphQL / Apollo",
+          "companies": [
+            "Kinamic",
+            "GlobalLogic"
+          ],
+          "cv": true
+        },
+        {
+          "name": "Redux Toolkit",
+          "companies": [
+            "GlobalLogic"
+          ],
+          "cv": true
+        },
+        {
+          "name": "JSON:API",
+          "companies": [
+            "Fudo"
+          ],
+          "cv": true
+        },
+        {
+          "name": "React Hook Form",
+          "otherRepos": 2
+        },
+        {
+          "name": "Zod / Yup",
+          "otherRepos": 2
+        },
+        {
+          "name": "TanStack Query",
+          "otherRepos": 1
+        },
+        {
+          "name": "Axios",
+          "otherRepos": 1
+        },
+        {
+          "name": "Recoil",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Estilos y UI",
+        "en": "Styling & UI"
+      },
+      "items": [
+        {
+          "name": "Tailwind CSS",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "Emotion",
+          "otherRepos": 2
+        },
+        {
+          "name": "Sass",
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Radix UI / shadcn",
+          "otherRepos": 1
+        },
+        {
+          "name": "MUI",
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Chakra UI",
+          "otherRepos": 1
+        },
+        {
+          "name": "Styled Components",
+          "cv": true
+        },
+        {
+          "name": "Bootstrap",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Animación, 3D y gráficos",
+        "en": "Motion, 3D & graphics"
+      },
+      "items": [
+        {
+          "name": "GSAP + ScrollTrigger",
+          "projects": [
+            "optica-3d"
+          ]
+        },
+        {
+          "name": "Lenis",
+          "projects": [
+            "optica-3d"
+          ]
+        },
+        {
+          "name": "Three.js / React Three Fiber",
+          "projects": [
+            "optica-3d"
+          ]
+        },
+        {
+          "name": "WebGL2 / GLSL",
+          "projects": [
+            "optica-3d"
+          ]
+        },
+        {
+          "name": "View Transitions API",
+          "projects": [
+            "optica-3d"
+          ]
+        },
+        {
+          "name": "Framer Motion",
+          "otherRepos": 1
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Backend y BaaS",
+        "en": "Backend & BaaS"
+      },
+      "items": [
+        {
+          "name": "Supabase (Auth, Postgres, Storage, Realtime)",
+          "projects": [
+            "nephalem-codex",
+            "dos-llaves"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": "Supabase Edge Functions (Deno)",
+          "projects": [
+            "nephalem-codex",
+            "dos-llaves"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": {
+            "es": "PostgreSQL (RLS, PL/pgSQL)",
+            "en": "PostgreSQL (RLS, PL/pgSQL)"
+          },
+          "projects": [
+            "dos-llaves",
+            "nephalem-codex"
+          ],
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": {
+            "es": "MercadoPago API (suscripciones + webhooks)",
+            "en": "MercadoPago API (subscriptions + webhooks)"
+          },
+          "projects": [
+            "dos-llaves"
+          ]
+        },
+        {
+          "name": "Node.js",
+          "companies": [
+            "Kinamic"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "Express",
+          "companies": [
+            "Kinamic"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "Ruby on Rails",
+          "companies": [
+            "devias.ar"
+          ],
+          "cv": true
+        },
+        {
+          "name": "Firebase",
+          "otherRepos": 3,
+          "cv": true
+        },
+        {
+          "name": "MySQL",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "IA",
+        "en": "AI"
+      },
+      "items": [
+        {
+          "name": "Gemini API",
+          "projects": [
+            "nephalem-codex"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": "Genkit",
+          "otherRepos": 1
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Testing y calidad",
+        "en": "Testing & quality"
+      },
+      "items": [
+        {
+          "name": "Vitest",
+          "projects": [
+            "nephalem-codex"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": "Maestro (E2E mobile)",
+          "projects": [
+            "dos-llaves"
+          ]
+        },
+        {
+          "name": "Jest",
+          "companies": [
+            "Fudo",
+            "Kinamic"
+          ],
+          "otherRepos": 3,
+          "cv": true
+        },
+        {
+          "name": "React Testing Library",
+          "companies": [
+            "Fudo",
+            "Kinamic"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "ESLint",
+          "otherRepos": 5,
+          "cv": true
+        },
+        {
+          "name": "Prettier",
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Husky",
+          "cv": true
+        },
+        {
+          "name": "Storybook",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Build, deploy y herramientas",
+        "en": "Build, deploy & tooling"
+      },
+      "items": [
+        {
+          "name": "Vercel",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 7
+        },
+        {
+          "name": "Vite",
+          "projects": [
+            "optica-3d",
+            "nephalem-codex"
+          ],
+          "otherRepos": 2,
+          "cv": true
+        },
+        {
+          "name": "GitHub Actions (CI/CD)",
+          "companies": [
+            "GlobalLogic"
+          ],
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Figma",
+          "companies": [
+            "GlobalLogic"
+          ],
+          "cv": true
+        },
+        {
+          "name": "Docker",
+          "otherRepos": 1,
+          "cv": true
+        },
+        {
+          "name": "Webpack",
+          "cv": true
+        },
+        {
+          "name": "Git / GitHub",
+          "cv": true
+        },
+        {
+          "name": "Jira",
+          "cv": true
+        }
+      ]
+    },
+    {
+      "name": {
+        "es": "Prácticas",
+        "en": "Practices"
+      },
+      "items": [
+        {
+          "name": {
+            "es": "SEO técnico (meta por ruta, sitemap, JSON-LD)",
+            "en": "Technical SEO (per-route meta, sitemap, JSON-LD)"
+          },
+          "projects": [
+            "nephalem-codex"
+          ],
+          "otherRepos": 1
+        },
+        {
+          "name": {
+            "es": "Accesibilidad (WCAG AA, reduced motion)",
+            "en": "Accessibility (WCAG AA, reduced motion)"
+          },
+          "projects": [
+            "optica-3d"
+          ],
+          "cv": true
+        },
+        {
+          "name": "i18n",
+          "projects": [
+            "nephalem-codex"
+          ]
+        },
+        {
+          "name": "Responsive Design",
+          "cv": true
+        },
+        {
+          "name": "Scrum",
+          "cv": true
+        },
+        {
+          "name": "Code Review",
+          "cv": true
+        },
+        {
+          "name": "Clean Code",
+          "cv": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "optica-3d",
+    "short": "Óptica",
+    "githubId": 1470677536,
+    "title": {
+      "es": "Óptica Mutual — demo 3D",
+      "en": "Óptica Mutual — 3D demo"
+    },
+    "kind": {
+      "es": "Web · demo comercial",
+      "en": "Web · commercial demo"
+    },
+    "tagline": {
+      "es": "Sitio para Óptica Mutual, óptica de Río Cuarto, con anteojos 3D que se despiezan con el scroll, un lente antirreflejo en WebGL2 y pedidos que se cierran por WhatsApp. Sin backend.",
+      "en": "Website for Óptica Mutual, an optician in Río Cuarto, with 3D glasses that explode on scroll, a WebGL2 anti-glare lens and orders closed over WhatsApp. No backend."
+    },
+    "stack": [
+      "React 18",
+      "Vite",
+      "TypeScript strict",
+      "Three.js / R3F",
+      "WebGL2 · GLSL",
+      "GSAP + ScrollTrigger",
+      "Lenis",
+      "Zustand",
+      "Tailwind 4"
+    ],
+    "demo": "https://optica-mutual.vercel.app",
+    "demoTodo": null,
+    "media": null,
+    "fallback": {
+      "pushedAt": "2026-11-24T19:12:22Z",
+      "commits": 1,
+      "languages": {
+        "TypeScript": 183697,
+        "CSS": 17531,
+        "HTML": 632
+      }
+    }
+  },
+  {
+    "slug": "nephalem-codex",
+    "short": "Nephalem",
+    "githubId": 1298340693,
+    "title": {
+      "es": "Nephalem Codex",
+      "en": "Nephalem Codex"
+    },
+    "kind": {
+      "es": "Web app · proyecto de fans",
+      "en": "Web app · fan project"
+    },
+    "tagline": {
+      "es": "Hub para jugadores de Diablo IV y Diablo Immortal: calculadora de builds sobre la geometría real del juego, comparador, gear tracker, guías y mapa interactivo con 348 ubicaciones.",
+      "en": "Hub for Diablo IV and Diablo Immortal players: build calculator on the game's real geometry, comparator, gear tracker, guides and an interactive map with 348 locations."
+    },
+    "stack": [
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "Supabase · RLS",
+      "Edge Functions (Deno)",
+      "Gemini API",
+      "Tailwind 4",
+      "Vitest"
+    ],
+    "demo": "https://nephalem-codex.vercel.app",
+    "demoTodo": null,
+    "media": null,
+    "fallback": {
+      "pushedAt": "2026-07-20T21:10:56Z",
+      "commits": 79,
+      "languages": {
+        "TypeScript": 547606,
+        "CSS": 3390,
+        "JavaScript": 2235,
+        "HTML": 1895
+      }
+    }
+  },
+  {
+    "slug": "dos-llaves",
+    "short": "Dos llaves",
+    "githubId": 1309857033,
+    "title": {
+      "es": "Dos llaves",
+      "en": "Dos llaves"
+    },
+    "kind": {
+      "es": "App mobile · MVP",
+      "en": "Mobile app · MVP"
+    },
+    "tagline": {
+      "es": "App de alquileres estilo Tinder para Argentina: el inquilino desliza propiedades, el propietario acepta, chatean y la dirección exacta se revela recién con la visita confirmada.",
+      "en": "Tinder-style rental app for Argentina: tenants swipe listings, owners accept, they chat, and the exact address is revealed only once a visit is confirmed."
+    },
+    "stack": [
+      "Expo SDK 57",
+      "Expo Router",
+      "React Native",
+      "TypeScript strict",
+      "Reanimated 4",
+      "Supabase · RLS · Realtime",
+      "MercadoPago",
+      "Maestro"
+    ],
+    "demo": null,
+    "demoTodo": null,
+    "media": null,
+    "fallback": {
+      "pushedAt": "2026-07-27T15:07:54Z",
+      "commits": 18,
+      "languages": {
+        "TypeScript": 221630,
+        "PLpgSQL": 4416,
+        "JavaScript": 3710
+      }
+    }
+  }
+]

@@ -1,0 +1,43 @@
+## Problema
+
+Un jugador de Diablo IV o Diablo Immortal suele saltar entre varios sitios para planificar y comparar builds, seguir su equipo, leer guías y notas de parche y consultar el mapa. Nephalem Codex junta todo eso en un solo lugar, sin ser "solo un builder".
+
+<Todo>TODO: confirmar motivación y público objetivo del proyecto.</Todo>
+
+> Proyecto de fans, sin afiliación con Blizzard Entertainment.
+
+## Qué hace
+
+- Calculadora de builds con 8 slots de equipo y selector de skills sobre la geometría real del árbol de habilidades.
+- Visor de tableros de paragon con la grilla real de las 8 clases.
+- Comparador que explica *por qué* gana una build (ofensiva/defensa, umbral de equivalencia del 5%).
+- Tier list con una URL indexable por build, guías en markdown y noticias.
+- Mapa interactivo de Santuario: 348 ubicaciones en SVG con filtros, búsqueda, zoom y progreso por usuario.
+- Gear tracker y builds guardadas con login (Supabase Auth). i18n inglés/español.
+
+## Decisiones técnicas
+
+1. **Contenido editable con respaldo estático.** El contenido del juego vive en Supabase como filas `(id, data jsonb)` editables desde un panel de administración, con fallback a snapshots JSON para trabajar sin backend.
+2. **Seguridad en la base.** Las políticas RLS de Supabase son el control real; el chequeo de admin en el cliente es solo UX.
+3. **De vistas a rutas reales.** Se pasó de estado de React a rutas de React Router para que cada build y guía sea indexable y compartible, con meta tags por ruta (sin react-helmet), JSON-LD y sitemap generado en `postbuild`.
+4. **Motor de stats puro y testeado.** La lógica de cálculo está en TypeScript sin dependencias de UI, con tests en Vitest.
+5. **Ingesta con humano en el loop.** Edge Functions en Deno programadas con `pg_cron` dejan candidatos en colas `pending_*` que se revisan antes de publicar.
+6. **IA con costo cero.** Para resumir notas de parche se probó OpenAI, se revirtió y se pasó al free tier de Gemini.
+7. **Performance.** Code-splitting por ruta con `React.lazy` y chunks de vendors separados para cachear mejor entre deploys.
+8. **i18n propio** sin dependencias: lookup por dot-path con fallback a inglés.
+
+## Cómo se trabajó
+
+79 commits y 55 pull requests en 9 días (12 al 20 de julio de 2026). El desarrollo fue asistido por IA (Claude), con cada cambio integrado vía PR.
+
+## Resultado
+
+En producción en Vercel. El sitemap publica 5 builds, 8 guías y 1 noticia.
+
+<Todo>TODO: métricas de uso (tráfico, usuarios registrados) y capturas de pantalla.</Todo>
+
+## Pendientes
+
+- Versionar el esquema de Supabase (migraciones, RLS y cron) dentro del repo.
+- CI con ESLint y los tests de Vitest; activar `strict` en TypeScript.
+- Mejorar accesibilidad (labels en botones de íconos, `prefers-reduced-motion`) y prerender para crawlers sin JS.

@@ -1,0 +1,41 @@
+## Problem
+
+Renting in Argentina means a lot of back-and-forth and sharing personal data too early. Dos llaves proposes a Tinder-style flow where tenant and owner **unlock each other as interest grows**: tenant details, chat and, finally, the exact address. Owners pay a monthly subscription.
+
+<Todo>TODO: project origin (personal, client, exercise) and whether it had real users.</Todo>
+
+## What it does
+
+- Dual tenant/owner role with onboarding and tabs based on the active role.
+- Swipe deck built with Gesture Handler + Reanimated (pan, rotation, threshold, springs).
+- Like → pending match → owner accepts → real-time match celebration.
+- Per-match chat that warns before sharing phone numbers, emails or links.
+- Visits: the exact address is revealed only after the visit is confirmed.
+- Owner subscription with MercadoPago (3 plans, trial, status webhook).
+- Expo push notifications for matches and messages.
+
+## Technical decisions
+
+1. **Privacy lives in the database, not the UI.** RLS on every table; sensitive tenant data is visible only to the owner who received their like.
+2. **Exact address revoked at column level** and exposed only through a `SECURITY DEFINER` RPC that requires a confirmed visit.
+3. **Matches created by trigger.** The client can't insert matches; `matched_at` is stamped server-side.
+4. **Payments that don't trust the client.** The MercadoPago token lives in an Edge Function and the price is recomputed from `plan_id`. The webhook always answers 200 and re-fetches the resource from MercadoPago's API instead of trusting the body.
+5. **Custom trial.** Preapproval doesn't handle `free_trial` consistently, so the trial runs on its own dates and secrets that can change without a redeploy.
+6. **A single Tabs navigator** with `href: null` per role, to avoid duplicated routes or unmounting when switching roles.
+7. **Native robustness.** A guard that skips mounting the map on Android without an API key (a native crash React can't catch) and unique Realtime topics per mount to avoid a `subscribe()` race.
+8. **E2E with Maestro** on the main flows; one of those tests caught a real RLS bug, fixed with a migration.
+9. **Cloud builds with EAS**, no local Xcode required.
+
+## How it was built
+
+18 commits between July 22 and 27, 2026, with AI-assisted development (Claude).
+
+## Outcome
+
+Working MVP with tenant and owner flows covered by 3 E2E flows. Not published to the stores. Out of MVP scope: contracts, e-signature and real KYC.
+
+## Next steps
+
+- Move the visit and profile-verification rules that the app validates today into the database (RLS).
+- Enforce per-plan limits and pause listings on missed payments.
+- Unit tests and CI; finish the rebrand (own icon and splash).
