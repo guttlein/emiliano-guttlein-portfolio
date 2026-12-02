@@ -4,12 +4,12 @@
   "location": "Río Cuarto, Córdoba, Argentina",
   "stack": ["React", "React Native", "TypeScript", "Node.js"],
   "summary": {
-    "en": "Frontend-focused Full Stack Engineer with 9+ years in software development, including 5 years building web and mobile products with React, React Native and TypeScript for fintech, telecom and entertainment clients. Cut Claro Pay’s app initial load from 30s to 7s and led its migration from Expo to the React Native bare workflow. Backend experience with Node.js/Express, Ruby on Rails and Java. Currently at Fudo (restaurant SaaS and fintech), building features with React, TypeScript and Angular.",
-    "es": "Full Stack Engineer con foco en frontend y más de 9 años en desarrollo de software, 5 de ellos construyendo productos web y mobile con React, React Native y TypeScript para clientes de fintech, telecomunicaciones y entretenimiento. Bajé la carga inicial de la app de Claro Pay de 30 s a 7 s y lideré su migración de Expo al workflow bare de React Native. Experiencia backend con Node.js/Express, Ruby on Rails y Java. Hoy en Fudo (SaaS para restaurantes y fintech), desarrollando features con React, TypeScript y Angular."
+    "en": "Frontend-focused Full Stack Engineer with 9+ years in software development, including 5 years building web and mobile products with React, React Native and TypeScript for fintech, telecom and entertainment clients. Backend experience with Node.js/Express, Ruby on Rails and Java. Currently at Fudo (restaurant SaaS and fintech), building features with React, TypeScript and Angular.",
+    "es": "Full Stack Engineer con foco en frontend y más de 9 años en desarrollo de software, 5 de ellos construyendo productos web y mobile con React, React Native y TypeScript para clientes de fintech, telecomunicaciones y entretenimiento. Experiencia backend con Node.js/Express, Ruby on Rails y Java. Hoy en Fudo (SaaS para restaurantes y fintech), desarrollando features con React, TypeScript y Angular."
   },
   "stats": [
     { "value": "9+", "label": { "es": "años en desarrollo de software", "en": "years in software development" } },
-    { "value": "30s→7s", "label": { "es": "carga inicial de la app de Claro Pay", "en": "Claro Pay app initial load" } },
+    { "value": "5", "label": { "es": "años construyendo productos web y mobile con React y React Native", "en": "years building web and mobile products with React and React Native" } },
     { "value": "3", "label": { "es": "clientes con frontend liderado (Claro Pay, K4Connect, AMC Networks)", "en": "clients with frontend led (Claro Pay, K4Connect, AMC Networks)" } }
   ],
   "contact": {
