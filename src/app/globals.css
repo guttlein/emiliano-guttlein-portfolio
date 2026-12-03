@@ -263,29 +263,40 @@
   content: "−";
 }
 
-/* LensImage: 2× copy clipped to a circle at the pointer. 45px before scale(2) = a 90px lens on screen.
+/* LensImage: a 180 px glass (3 px light ring + shadow, as in the artboard) centred on the pointer; inside, the
+   capture at 2× (--w = capture width), offset so the pointed spot sits in the middle of the glass.
    Never shown on touch, with reduced motion, or while a card holds keyboard focus. */
-.lens-zoom {
+.lens-glass {
   display: none;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lens-zoom {
+  .lens-glass {
     display: block;
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: auto;
+    left: calc(var(--x) - 90px);
+    top: calc(var(--y) - 90px);
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    border: 3px solid var(--color-card);
+    border-radius: 50%;
+    box-shadow: 0 16px 40px -12px rgba(20, 20, 20, 0.45);
     opacity: 0;
     pointer-events: none;
-    transform-origin: var(--x) var(--y);
-    scale: 2;
-    clip-path: circle(45px at var(--x) var(--y));
     transition: opacity 150ms;
   }
-  [data-spot]:hover .lens[data-on="true"] .lens-zoom {
+  .lens-zoom {
+    position: absolute;
+    left: calc(87px - var(--x) * 2); /* 87 = 90 radius − 3 ring */
+    top: calc(87px - var(--y) * 2);
+    width: calc(var(--w) * 2);
+    max-width: none;
+    height: auto;
+  }
+  [data-spot]:hover .lens[data-on="true"] .lens-glass {
     opacity: 1;
   }
-  [data-spot]:has(:focus-visible) .lens-zoom {
+  [data-spot]:has(:focus-visible) .lens-glass {
     opacity: 0;
   }
 }

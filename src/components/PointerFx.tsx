@@ -15,6 +15,7 @@ export function PointerFx() {
       const y = e.clientY - r.top;
       el.style.setProperty("--x", `${x}px`);
       el.style.setProperty("--y", `${y}px`);
+      el.style.setProperty("--w", `${r.width}px`); // the lens sizes its 2× image from it
       return x >= 0 && y >= 0 && x <= r.width && y <= r.height;
     };
     const onMove = (e: PointerEvent) => {
