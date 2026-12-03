@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import portrait from "@/assets/portrait.jpg";
+import { HeroPortraitReveal } from "@/components/HeroPortraitReveal";
+import { LensImage } from "@/components/LensImage";
+import { PointerFx } from "@/components/PointerFx";
+import { ProjectWall } from "@/components/ProjectWall";
 import { RepoMeta } from "@/components/RepoMeta";
 import { Scramble } from "@/components/Scramble";
 import { Todo } from "@/components/Todo";
@@ -14,7 +18,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const [first, last] = profile.name.toUpperCase().split(" ");
   const [current, ...past] = profile.experience;
   const since = profile.experience.at(-1)?.start.slice(0, 4);
 
@@ -27,15 +30,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <p className="kicker hidden sm:block">{t.hero.based}</p>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_16rem] lg:items-end">
-          <h1 id="hero-title" className="font-mono text-[clamp(3rem,13vw,10.5rem)] leading-[0.92] lg:text-[clamp(3rem,9vw,8.5rem)] font-medium tracking-tight">
-            <span className="sr-only">{profile.name}</span>
-            <Scramble text={first ?? ""} className="block" />
-            <span aria-hidden="true" className="block">
-              <Scramble text={last ?? ""} delay={250} />
-              <span className="cursor text-accent">_</span>
-            </span>
-          </h1>
+        <HeroPortraitReveal name={profile.name} />
+
+        <div className="mt-10 grid gap-10 border-t border-rule pt-6 lg:grid-cols-[1fr_16rem] lg:items-start">
+          <ul className="grid gap-6 sm:grid-cols-3">
+            {profile.stats.map((s) => (
+              <li key={s.value}>
+                <p className="font-mono text-3xl font-medium">{s.value}</p>
+                <p className="mt-1 text-sm text-muted">{tr(s.label, locale)}</p>
+              </li>
+            ))}
+          </ul>
           <dl className="grid grid-cols-[5rem_1fr] gap-x-4 gap-y-3 border-l border-ink pl-5 font-mono text-xs">
             <dt className="kicker">{t.hero.now}</dt>
             <dd>
@@ -47,15 +52,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <dd>{since}</dd>
           </dl>
         </div>
-
-        <ul className="mt-10 grid gap-6 border-t border-rule pt-6 sm:grid-cols-3">
-          {profile.stats.map((s) => (
-            <li key={s.value}>
-              <p className="font-mono text-3xl font-medium">{s.value}</p>
-              <p className="mt-1 text-sm text-muted">{tr(s.label, locale)}</p>
-            </li>
-          ))}
-        </ul>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a href="#projects" className="btn btn-solid">
@@ -146,10 +142,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </Section>
 
       {/* PROJECTS */}
-      <Section id="projects" index="03" title={t.projects.title} intro={t.projects.intro}>
-        <ol className="grid gap-px border border-rule bg-rule">
+      <Section id="projects" index="03" title={t.projects.title} intro={t.projects.intro} band={<ProjectWall />}>
+        <PointerFx />
+        <ol className="grid gap-4">
           {projects.map((p, i) => (
-            <li key={p.slug} className="reveal group relative bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-10">
+            <li
+              key={p.slug}
+              data-spot
+              style={{ "--i": i } as CSSProperties}
+              className="reveal reveal-stagger spot group relative p-6 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10"
+            >
+              <div>
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <p className="kicker">
                   03.{i + 1} — {tr(p.kind, locale)}
@@ -185,6 +188,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                   )}
                 </p>
               </div>
+              </div>
+              {p.media && (
+                <div className="mt-8 lg:mt-0">
+                  <LensImage src={p.media} alt={t.projects.capture(tr(p.title, locale))} />
+                </div>
+              )}
             </li>
           ))}
         </ol>
@@ -258,20 +267,36 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   );
 }
 
-function Section({ id, index, title, intro, children }: { id: string; index: string; title: string; intro?: string; children: ReactNode }) {
+function Section({ id, index, title, intro, band, children }: { id: string; index: string; title: string; intro?: string; band?: ReactNode; children: ReactNode }) {
+  const header = (
+    <header className="mb-14 grid gap-4 sm:grid-cols-[8rem_1fr]">
+      <p className="kicker pt-3">{index} /</p>
+      <div>
+        <h2 id={`${id}-title`} className="font-mono text-4xl font-medium uppercase sm:text-6xl">
+          <Scramble text={title} trigger="view" />
+          <span className="sr-only">{title}</span>
+        </h2>
+        {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
+      </div>
+    </header>
+  );
+  if (!band) {
+    return (
+      <section id={id} aria-labelledby={`${id}-title`} className="wrap border-t border-ink py-24 sm:py-32">
+        {header}
+        {children}
+      </section>
+    );
+  }
+  // Full-bleed dark band behind the heading; the scrim keeps the text AA over the captures.
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="wrap border-t border-ink py-24 sm:py-32">
-      <header className="mb-14 grid gap-4 sm:grid-cols-[8rem_1fr]">
-        <p className="kicker pt-3">{index} /</p>
-        <div>
-          <h2 id={`${id}-title`} className="font-mono text-4xl font-medium uppercase sm:text-6xl">
-            <Scramble text={title} trigger="view" />
-            <span className="sr-only">{title}</span>
-          </h2>
-          {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
-        </div>
-      </header>
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-ink pb-24 sm:pb-32">
+      <div className="relative isolate mb-14 overflow-hidden bg-ink text-paper">
+        {band}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink from-25% via-ink/80 to-ink/30" />
+        <div className="wrap relative pt-24 pb-10 sm:pt-32 sm:pb-16 [&_.kicker]:text-paper/75 [&_p]:text-paper/85">{header}</div>
+      </div>
+      <div className="wrap">{children}</div>
     </section>
   );
 }

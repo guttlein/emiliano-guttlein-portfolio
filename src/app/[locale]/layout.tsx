@@ -46,7 +46,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   ] as const;
 
   return (
-    <html lang={locale} className={`${mono.variable} ${sans.variable}`}>
+    // suppressHydrationWarning: the inline script below adds data-revealed before React hydrates.
+    <html lang={locale} className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hero reveal once per session: repeat visits get data-revealed before first paint (no animation);
+            the first visit gets it after the 1.05 s animation, so client-side navigation never replays it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var d=document.documentElement,s=sessionStorage;if(s.getItem("eg-reveal"))d.dataset.revealed="";else{s.setItem("eg-reveal","1");setTimeout(function(){d.dataset.revealed=""},1200)}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <a href="#main" className="skip">
           {t.skip}

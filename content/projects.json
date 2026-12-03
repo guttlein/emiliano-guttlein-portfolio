@@ -28,7 +28,7 @@
     ],
     "demo": "https://optica-mutual.vercel.app",
     "demoTodo": null,
-    "media": null,
+    "media": "/projects/optica-home.webp",
     "fallback": {
       "pushedAt": "2026-11-24T19:12:22Z",
       "commits": 1,
@@ -67,7 +67,7 @@
     ],
     "demo": "https://nephalem-codex.vercel.app",
     "demoTodo": null,
-    "media": null,
+    "media": "/projects/nephalem-home.webp",
     "fallback": {
       "pushedAt": "2026-07-20T21:10:56Z",
       "commits": 79,

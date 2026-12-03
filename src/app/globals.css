@@ -142,6 +142,114 @@
     translate: 0 1.5rem;
   }
 }
+
+/* ---------- Design D: signature effects ---------- */
+
+/* HeroPortraitReveal: md+ only, first visit per session (html[data-revealed] is set by the inline script in the layout).
+   The final state is the default style, so no JS, reduced motion or a repeat visit all show it directly. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  html:not([data-revealed]) .hero-word-l {
+    animation: hero-l 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
+  }
+  html:not([data-revealed]) .hero-word-r {
+    animation: hero-r 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
+  }
+  html:not([data-revealed]) .hero-portrait {
+    animation: hero-open 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
+  }
+}
+/* 0.95em = half of portrait (1.6em) + gaps (0.6em) minus one word space: the words start side by side. */
+@keyframes hero-l {
+  from {
+    translate: 0.95em 0;
+  }
+}
+@keyframes hero-r {
+  from {
+    translate: -0.95em 0;
+  }
+}
+@keyframes hero-open {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+}
+
+/* ProjectWall: columns drift in opposite directions while the band crosses the viewport; static otherwise. */
+.project-wall {
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wall-col {
+      animation: wall-up linear both;
+      animation-timeline: view();
+    }
+    .wall-col:nth-child(even) {
+      animation-name: wall-down;
+    }
+    /* Stagger: time delays do not apply to scroll timelines, so each card's entry range is offset instead. */
+    .reveal-stagger {
+      animation-range: entry calc(var(--i) * 8%) entry calc(60% + var(--i) * 8%);
+    }
+  }
+}
+@keyframes wall-up {
+  to {
+    translate: 0 -30%;
+  }
+}
+@keyframes wall-down {
+  from {
+    translate: 0 -30%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* SpotlightCard: 1px border lit by a radial gradient that follows the pointer (--x/--y from PointerFx). */
+.spot {
+  --x: -999px;
+  --y: -999px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-paper-2), var(--color-paper-2)) padding-box,
+      radial-gradient(220px circle at var(--x) var(--y), var(--color-accent), var(--color-rule) 60%) border-box;
+  }
+}
+
+/* LensImage: 2× copy clipped to a circle at the pointer. 45px before scale(2) = a 90px lens on screen.
+   Never shown on touch, with reduced motion, or while a card holds keyboard focus. */
+.lens-zoom {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lens-zoom {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: var(--x) var(--y);
+    scale: 2;
+    clip-path: circle(45px at var(--x) var(--y));
+    transition: opacity 150ms;
+  }
+  [data-spot]:hover .lens[data-on="true"] .lens-zoom {
+    opacity: 1;
+  }
+  [data-spot]:has(:focus-visible) .lens-zoom {
+    opacity: 0;
+  }
+}
 @keyframes grow {
   from {
     scale: 1 0;
