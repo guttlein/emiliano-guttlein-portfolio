@@ -205,6 +205,34 @@
     transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
   }
 }
+/* Hover replay (class added by PointerFx): the name closes over the portrait, then opens it again.
+   Only the 30% keyframe is given; 0% and 100% are the default open state, so it starts and ends seamlessly. */
+@media (min-width: 48rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-replay .hero-word-l {
+    animation: hero-replay-l 1300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .hero-replay .hero-word-r {
+    animation: hero-replay-r 1300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .hero-replay .hero-portrait {
+    animation: hero-replay-open 1300ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@keyframes hero-replay-l {
+  30% {
+    translate: 1.4em 0;
+  }
+}
+@keyframes hero-replay-r {
+  30% {
+    translate: -1.4em 0;
+  }
+}
+@keyframes hero-replay-open {
+  30% {
+    clip-path: inset(0 50% 0 50%);
+  }
+}
 
 /* ProjectWall: columns drift continuously in opposite directions, as in the artboard. (A view() timeline bound
    to the panel itself: overflow:hidden made it the nearest scroll container, so progress never moved.) */
@@ -236,7 +264,8 @@
   }
 }
 
-/* SpotlightCard: 1px border lit by a radial gradient that follows the pointer (--x/--y from PointerFx). */
+/* SpotlightCard: 1px border lit by a radial gradient that follows the pointer (--x/--y from PointerFx).
+   The red holds solid for the first 18% of a 260 px circle, plus a faint 5% red wash inside the card. */
 .spot {
   --x: -999px;
   --y: -999px;
@@ -247,8 +276,9 @@
   .spot:hover {
     border-color: transparent;
     background:
+      radial-gradient(260px circle at var(--x) var(--y), rgb(194 38 27 / 0.05), transparent 70%) padding-box,
       linear-gradient(var(--color-card), var(--color-card)) padding-box,
-      radial-gradient(220px circle at var(--x) var(--y), var(--color-accent), var(--color-line) 60%) border-box;
+      radial-gradient(260px circle at var(--x) var(--y), var(--color-accent), var(--color-accent) 18%, var(--color-line) 62%) border-box;
   }
 }
 
