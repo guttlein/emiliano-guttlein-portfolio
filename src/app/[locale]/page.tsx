@@ -263,7 +263,21 @@ function ProjectVisual({ project, locale, t }: { project: Project; locale: Local
       </div>
     );
   }
-  // shortcut: empty phone frames until the Dos llaves captures exist; swap in real screens then.
+  // Mobile app: real screens in phone frames that bleed off the bottom of the panel, as in the design.
+  if (project.screens?.length) {
+    return (
+      <div className="relative flex aspect-[16/10] items-end justify-center gap-4 overflow-hidden rounded-xl bg-paper-2 px-4 pt-6">
+        {project.screens.map((src) => (
+          <div key={src} className="phone -mb-24 w-[40%] sm:w-[34%]">
+            <Deferred className="aspect-[933/2000]">
+              <Image src={src} alt={t.projects.capture(title)} width={933} height={2000} sizes="(min-width: 768px) 12rem, 40vw" className="block h-auto w-full" />
+            </Deferred>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  // shortcut: empty phone frames for a mobile project without captures yet; real screens replace them.
   return (
     <div className="relative flex aspect-[16/10] items-end justify-center gap-4 overflow-hidden rounded-xl bg-paper-2 px-4 pt-5">
       {[40, 16, 40].map((drop, i) => (

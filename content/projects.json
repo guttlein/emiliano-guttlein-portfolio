@@ -85,6 +85,7 @@
   },
   {
     "slug": "dos-llaves",
+    "screens": ["/projects/dos-llaves-descubrir.webp"],
     "short": "Dos llaves",
     "githubId": 1309857033,
     "title": {

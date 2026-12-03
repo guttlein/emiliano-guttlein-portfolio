@@ -1,17 +1,21 @@
 import Image from "next/image";
 import { Deferred } from "@/components/Deferred";
 
-// Captures of the live demos (public/projects). Alternating dark/light keeps the columns from banding.
-const shots = [
-  "optica-home",
-  "nephalem-calculator",
-  "optica-tienda",
-  "nephalem-map",
-  "optica-producto",
-  "nephalem-home",
-  "nephalem-tierlist",
-  "nephalem-guides",
-  "nephalem-comparator",
+// Captures of our apps (public/projects): web demos at 1280×800, the mobile app as a tall phone screen.
+const WEB = [1280, 800] as const;
+const PHONE = [933, 2000] as const;
+const shots: [string, readonly [number, number]][] = [
+  ["optica-home", WEB],
+  ["nephalem-calculator", WEB],
+  ["dos-llaves-descubrir", PHONE],
+  ["optica-tienda", WEB],
+  ["nephalem-map", WEB],
+  ["optica-producto", WEB],
+  ["nephalem-home", WEB],
+  ["nephalem-tierlist", WEB],
+  ["dos-llaves-descubrir", PHONE],
+  ["nephalem-guides", WEB],
+  ["nephalem-comparator", WEB],
 ];
 
 /** Signature 2: dark panel of app captures in 4 columns drifting in opposite directions on scroll (CSS view timeline). */
@@ -24,10 +28,10 @@ export function ProjectWall() {
         {[0, 1, 2, 3].map((col) => (
           <div key={col} className={`wall-col flex-col gap-3 pt-5 md:flex md:gap-5 ${col < 2 ? "flex" : "hidden"}`}>
             {[0, 1, 2, 3, 4].map((k) => {
-              const shot = shots[(col * 2 + k) % shots.length];
+              const [shot, [width, height]] = shots[(col * 3 + k) % shots.length]!;
               return (
                 <div key={k} className="overflow-hidden rounded-[10px] border border-line-2/40 shadow-[0_10px_28px_-14px_rgba(0,0,0,.5)]">
-                  <Image src={`/projects/${shot}.webp`} alt="" width={1280} height={800} sizes="(min-width: 768px) 25vw, 50vw" className="block h-auto w-full" />
+                  <Image src={`/projects/${shot}.webp`} alt="" width={width} height={height} sizes="(min-width: 768px) 25vw, 50vw" className="block h-auto w-full" />
                 </div>
               );
             })}
