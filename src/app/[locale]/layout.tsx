@@ -47,14 +47,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   ] as const;
 
   return (
-    // suppressHydrationWarning: the inline script below adds data-revealed before React hydrates.
+    // suppressHydrationWarning: the inline script below adds data-intro before React hydrates.
     <html lang={locale} className={`${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        {/* Hero reveal once per session: repeat visits get data-revealed before first paint (no animation);
-            the first visit gets it after the 1.05 s animation, so client-side navigation never replays it. */}
+        {/* Hero intro, once per session, md+ and motion allowed: data-intro="wait" holds the closed state
+            from the first paint; window.egIntro() (called when the portrait is decoded, see
+            HeroPortraitReveal) switches it to "play". 3 s fallback in case the hero never reports. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement,s=sessionStorage;if(s.getItem("eg-reveal"))d.dataset.revealed="";else{s.setItem("eg-reveal","1");setTimeout(function(){d.dataset.revealed=""},1200)}}catch(e){}`,
+            __html: `try{var d=document.documentElement,s=sessionStorage,k="eg-intro";if(!s.getItem(k)&&matchMedia("(min-width:48rem) and (prefers-reduced-motion:no-preference)").matches){s.setItem(k,"1");d.dataset.intro="wait";var t,p=function(){if(d.dataset.intro!=="wait")return;clearTimeout(t);d.dataset.intro="play";setTimeout(function(){delete d.dataset.intro},1300)};window.egIntro=p;t=setTimeout(p,3000)}}catch(e){}`,
           }}
         />
       </head>

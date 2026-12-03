@@ -101,7 +101,7 @@
       "en": "Tinder-style rental app for Argentina: tenants swipe listings, owners accept, they chat, and the exact address is revealed only once a visit is confirmed."
     },
     "stack": [
-      "Expo SDK 57",
+      "Expo SDK 58",
       "Expo Router",
       "React Native",
       "TypeScript strict",

@@ -18,10 +18,10 @@ const shots: [string, readonly [number, number]][] = [
   ["nephalem-comparator", WEB],
 ];
 
-/** Signature 2: dark panel of app captures in 4 columns drifting in opposite directions on scroll (CSS view timeline). */
+/** Signature 2: dark panel of app captures in 4 columns drifting continuously in opposite directions (CSS only). */
 export function ProjectWall() {
   return (
-    <div aria-hidden="true" className="relative h-[26rem] overflow-hidden rounded-[20px] bg-ink md:h-[38.75rem]">
+    <div aria-hidden="true" className="relative h-[26rem] overflow-clip rounded-[20px] bg-ink md:h-[38.75rem]">
       {/* 2 columns on phones (4 tiny ones leave the panel half empty), 4 from md up.
           Deferred: the dark panel paints with the page; the captures load only when it scrolls into view. */}
       <Deferred className="grid h-full grid-cols-2 gap-3 px-3 md:grid-cols-4 md:gap-5 md:px-10">

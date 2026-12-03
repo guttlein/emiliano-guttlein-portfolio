@@ -182,46 +182,40 @@
 
 /* ---------- Design D: signature effects ---------- */
 
-/* HeroPortraitReveal: md+ only, first visit per session (html[data-revealed] is set by the inline script in the layout).
-   The final state is the default style, so no JS, reduced motion or a repeat visit all show it directly. */
-@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  html:not([data-revealed]) .hero-word-l {
-    animation: hero-l 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
-  }
-  html:not([data-revealed]) .hero-word-r {
-    animation: hero-r 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
-  }
-  html:not([data-revealed]) .hero-portrait {
-    animation: hero-open 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
-  }
-}
-/* 1.4em = half of portrait (2.5em) + gaps (0.58em) minus one word space: the words start side by side. */
-@keyframes hero-l {
-  from {
+/* HeroPortraitReveal: html[data-intro] is set by the inline script in the layout (first visit of the session,
+   md+, motion allowed). "wait" holds the closed state from the first paint; "play" (once the portrait is decoded)
+   transitions to the default, open state. Without the attribute (no JS, reduced motion, repeat visit) it is open. */
+@media (min-width: 48rem) {
+  html[data-intro] .hero-word-l {
     translate: 1.4em 0;
   }
-}
-@keyframes hero-r {
-  from {
+  html[data-intro] .hero-word-r {
     translate: -1.4em 0;
   }
-}
-@keyframes hero-open {
-  from {
+  html[data-intro] .hero-portrait {
     clip-path: inset(0 50% 0 50%);
+  }
+  /* 1.4em = half of portrait (2.5em) + gaps (0.58em) minus one word space: the words start side by side. */
+  html[data-intro="play"] :is(.hero-word-l, .hero-word-r) {
+    translate: 0 0;
+    transition: translate 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+  }
+  html[data-intro="play"] .hero-portrait {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
   }
 }
 
-/* ProjectWall: columns drift in opposite directions while the panel crosses the viewport; static otherwise. */
+/* ProjectWall: columns drift continuously in opposite directions, as in the artboard. (A view() timeline bound
+   to the panel itself: overflow:hidden made it the nearest scroll container, so progress never moved.) */
 @media (prefers-reduced-motion: no-preference) {
+  .wall-col {
+    animation: wall-up 9s linear infinite alternate;
+  }
+  .wall-col:nth-child(even) {
+    animation-name: wall-down;
+  }
   @supports (animation-timeline: view()) {
-    .wall-col {
-      animation: wall-up linear both;
-      animation-timeline: view();
-    }
-    .wall-col:nth-child(even) {
-      animation-name: wall-down;
-    }
     /* Stagger: time delays do not apply to scroll timelines, so each card's entry range is offset instead. */
     .reveal-stagger {
       animation-range: entry calc(var(--i) * 8%) entry calc(60% + var(--i) * 8%);
