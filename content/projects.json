@@ -1,6 +1,10 @@
 [
   {
     "slug": "optica-3d",
+    "hard": {
+      "es": "3D sin castigar mobile: póster estático y three.js en un chunk que carga con la primera interacción.",
+      "en": "3D without hurting mobile: a static poster, with three.js in a chunk that loads on first interaction."
+    },
     "short": "Óptica",
     "githubId": 1470677536,
     "title": {
@@ -67,7 +71,7 @@
     ],
     "demo": "https://nephalem-codex.vercel.app",
     "demoTodo": null,
-    "media": "/projects/nephalem-home.webp",
+    "media": "/projects/nephalem-map.webp",
     "fallback": {
       "pushedAt": "2026-07-20T21:10:56Z",
       "commits": 79,

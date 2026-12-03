@@ -3,323 +3,319 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import portrait from "@/assets/portrait.jpg";
+import { CopyEmail } from "@/components/CopyEmail";
+import { Deferred } from "@/components/Deferred";
 import { HeroPortraitReveal } from "@/components/HeroPortraitReveal";
 import { LensImage } from "@/components/LensImage";
 import { PointerFx } from "@/components/PointerFx";
 import { ProjectWall } from "@/components/ProjectWall";
-import { RepoMeta } from "@/components/RepoMeta";
-import { Scramble } from "@/components/Scramble";
-import { Todo } from "@/components/Todo";
 import { hasLocale, tr, type Locale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { formatMonth, profile, projects, skills } from "@/lib/content";
+import { formatMonth, profile, projects, skills, type Project } from "@/lib/content";
+
+type Dict = (typeof dictionaries)[Locale];
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const [current, ...past] = profile.experience;
+  const d = t.d;
+  const [years, reactYears, clients] = profile.stats;
   const since = profile.experience.at(-1)?.start.slice(0, 4);
+  const clientList = tr(clients!.label, locale).match(/\(([^)]+)\)/)?.[1]?.replaceAll(", ", " · ");
+  const [current] = profile.experience;
+  const summary = tr(profile.summary, locale);
+  const cut = summary.indexOf(". ") + 1;
+  // The job with the most highlights (GlobalLogic senior) starts open, as in the design.
+  const openJob = profile.experience.reduce((best, job, i, all) => (tr(job.highlights, locale).length > tr(all[best]!.highlights, locale).length ? i : best), 0);
+  const [featured, ...rest] = projects;
+
+  const stats = [
+    { label: d.stats.exp, value: `${years!.value} ${d.stats.years}`, big: true, note: `${d.stats.since} ${since} · ${reactYears!.value} ${d.stats.react}` },
+    { label: d.stats.stack, value: profile.stack.join(" · ") },
+    { label: d.stats.led, value: clientList },
+    { label: d.stats.now, value: `${current!.role} @ ${current!.company}`, note: d.stats.fudo },
+  ];
 
   return (
     <main>
-      {/* HERO */}
-      <section aria-labelledby="hero-title" className="wrap flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16">
-        <div className="flex items-center justify-between border-b border-ink pb-3">
-          <p className="kicker text-ink">{profile.role}</p>
-          <p className="kicker hidden sm:block">{t.hero.based}</p>
+      <PointerFx />
+
+      {/* HERO — signature 1 */}
+      <section aria-labelledby="hero-title" className="wrap flex min-h-svh flex-col items-center justify-center py-16 text-center">
+        <p className="label">
+          {profile.role} · {t.hero.based}
+        </p>
+        <HeroPortraitReveal name={profile.name} />
+        <p className="mt-8 max-w-[34ch] text-lg text-body md:text-xl">{d.statement}.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+          <a href="#projects" className="btn-d btn-d-solid">
+            {t.hero.projects}
+          </a>
+          <a href={profile.contact.cv} download className="btn-d">
+            {t.hero.cv}
+          </a>
+        </div>
+      </section>
+
+      {/* Moving collage of our apps — signature 2 */}
+      <div className="wrap">
+        <ProjectWall />
+      </div>
+
+      {/* Quick facts — micro 4 (spotlight border) */}
+      <ul className="wrap mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <li key={s.label} data-spot style={{ "--i": i } as CSSProperties} className="card spot reveal reveal-stagger p-[22px]">
+            <p className="label">{s.label}</p>
+            <p className={s.big ? "mt-2.5 text-[2rem] font-semibold tracking-[-0.03em]" : "mt-3 text-lg leading-snug font-semibold tracking-[-0.01em]"}>{s.value}</p>
+            {s.note && <p className="mt-1 text-sm text-muted">{s.note}</p>}
+          </li>
+        ))}
+      </ul>
+
+      {/* PROJECTS */}
+      <section id="projects" aria-labelledby="projects-title" className="wrap section-d">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">{d.work.eyebrow}</p>
+            <h2 id="projects-title" className="h2-d">
+              {d.work.title}
+            </h2>
+          </div>
+          <p className="label hidden md:block">{d.work.note}</p>
         </div>
 
-        <HeroPortraitReveal name={profile.name} />
+        {featured && (
+          <article data-spot className="card spot reveal grid items-center gap-10 p-5 sm:p-7 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <ProjectVisual project={featured} locale={locale} t={t} />
+            <div>
+              <ProjectText project={featured} locale={locale} size="lg" />
+              {featured.hard && (
+                <div className="mt-5 rounded-xl border border-line bg-paper p-4">
+                  <p className="label">{d.work.hard}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed">{tr(featured.hard, locale)}</p>
+                </div>
+              )}
+              <ProjectLinks project={featured} locale={locale} t={t} />
+            </div>
+          </article>
+        )}
 
-        <div className="mt-10 grid gap-10 border-t border-rule pt-6 lg:grid-cols-[1fr_16rem] lg:items-start">
-          <ul className="grid gap-6 sm:grid-cols-3">
-            {profile.stats.map((s) => (
-              <li key={s.value}>
-                <p className="font-mono text-3xl font-medium">{s.value}</p>
-                <p className="mt-1 text-sm text-muted">{tr(s.label, locale)}</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {rest.map((p, i) => (
+            <article key={p.slug} data-spot style={{ "--i": i } as CSSProperties} className="card spot reveal reveal-stagger flex flex-col p-5 sm:p-7">
+              <ProjectVisual project={p} locale={locale} t={t} />
+              <div className="mt-6 flex flex-1 flex-col">
+                <ProjectText project={p} locale={locale} />
+                <ProjectLinks project={p} locale={locale} t={t} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience" aria-labelledby="experience-title" className="wrap section-d">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="self-start lg:sticky lg:top-28">
+            <p className="eyebrow">{d.exp.eyebrow}</p>
+            <h2 id="experience-title" className="h2-d">
+              {d.exp.title(years!.value)}
+            </h2>
+            <p className="mt-4 leading-relaxed text-body">{d.exp.lead}</p>
+            <a href={profile.contact.cv} download className="btn-d mt-6">
+              {d.exp.cv}
+            </a>
+          </div>
+          <ol className="grid gap-3">
+            {profile.experience.map((job, i) => (
+              <li key={`${job.company}-${job.start}`}>
+                <details open={i === openJob} className="exp card">
+                  <summary className="grid cursor-pointer list-none grid-cols-[44px_minmax(0,1fr)_auto] items-start gap-4 px-[22px] py-5 [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-[10px] bg-ink text-[17px] font-semibold text-paper">
+                      {job.company.match(/[A-Z]/g)?.join("") || job.company[0]!.toUpperCase()}
+                    </span>
+                    <span>
+                      <span className="block text-[17px] font-semibold">
+                        {job.role} <span className="font-normal text-muted">· {job.company}</span>
+                      </span>
+                      <span className="label mt-1 block">
+                        {formatMonth(job.start, locale)} — {job.end ? formatMonth(job.end, locale) : d.exp.present}
+                        {job.mode && <> · {tr(job.mode, locale)}</>}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="exp-sign flex size-9 items-center justify-center rounded-lg border border-line text-base" />
+                  </summary>
+                  <div className="px-[22px] pb-5 sm:pl-[82px]">
+                    <ul className="list-disc space-y-1 pl-[18px] text-[15px] leading-relaxed text-body">
+                      {tr(job.highlights, locale).map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-3.5 flex flex-wrap gap-1.5">
+                      {job.stack.map((s) => (
+                        <span key={s} className="tag">
+                          {s}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                </details>
               </li>
             ))}
-          </ul>
-          <dl className="grid grid-cols-[5rem_1fr] gap-x-4 gap-y-3 border-l border-ink pl-5 font-mono text-xs">
-            <dt className="kicker">{t.hero.now}</dt>
-            <dd>
-              {current?.role} @ {current?.company}
-            </dd>
-            <dt className="kicker">{t.hero.before}</dt>
-            <dd>{[...new Set(past.map((j) => j.company))].join(" · ")}</dd>
-            <dt className="kicker">{t.hero.since}</dt>
-            <dd>{since}</dd>
-          </dl>
-        </div>
-
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#projects" className="btn btn-solid">
-            {t.hero.projects} <span aria-hidden="true">↓</span>
-          </a>
-          <a href={profile.contact.cv} download className="btn">
-            {t.hero.cv} <span aria-hidden="true">↧</span>
-          </a>
-          <p className="font-mono text-xs text-muted">{profile.stack.join(" · ")}</p>
+          </ol>
         </div>
       </section>
 
       {/* ABOUT */}
-      <Section id="about" index="01" title={t.about.title}>
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          {/* White sky + multiply = the photo prints straight onto the paper; he looks left, into the text.
-              Blend on the figure: reveal/sticky make it a stacking context, so an <img> blend would only see transparency. */}
-          <figure className="reveal max-w-xs mix-blend-multiply lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start">
-            <Image src={portrait} alt={t.about.portrait(profile.name)} sizes="(min-width: 1024px) 27rem, 20rem" className="h-auto w-full [mask-image:linear-gradient(to_bottom,#000_78%,transparent)]" />
-          </figure>
-          <p className="text-xl leading-relaxed sm:text-2xl">{tr(profile.summary, locale)}</p>
-          <dl className="space-y-6 font-mono text-sm">
-            <Fact term={t.about.location}>{profile.location}</Fact>
-            <Fact term={t.about.languages}>
-              {profile.languages.map((l) => (
-                <span key={l.name.en} className="block">
-                  {tr(l.name, locale)} — {tr(l.level, locale)}
-                </span>
-              ))}
-            </Fact>
-            <Fact term={t.about.education}>
-              {profile.education.map((e) => (
-                <span key={e.institution} className="block">
-                  {tr(e.degree, locale)} · {e.institution} · {e.start}–{e.end}
-                </span>
-              ))}
-            </Fact>
-            <Fact term={t.about.certifications}>
-              <ul className="space-y-1">
-                {profile.certifications.map((c) => (
-                  <li key={c.name}>
-                    {c.url ? (
-                      <a href={c.url} className="underline decoration-rule underline-offset-4 hover:text-accent" rel="noopener noreferrer" target="_blank">
-                        {c.name}
-                      </a>
-                    ) : (
-                      c.name
-                    )}{" "}
-                    <span className="text-muted">· {c.issuer} · {c.date.slice(0, 4)}</span>
-                  </li>
-                ))}
-              </ul>
-            </Fact>
-          </dl>
-        </div>
-      </Section>
-
-      {/* EXPERIENCE */}
-      <Section id="experience" index="02" title={t.experience.title}>
-        <ol className="relative border-l border-rule pl-8 sm:pl-12">
-          <span aria-hidden="true" className="timeline-progress absolute top-0 -left-px h-full w-px bg-accent" />
-          {profile.experience.map((job) => (
-            <li key={`${job.company}-${job.start}`} className="reveal relative pb-14 last:pb-0">
-              <span aria-hidden="true" className="absolute top-1.5 -left-[2.3rem] size-2.5 border border-ink bg-paper sm:-left-[3.3rem]" />
-              <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                {formatMonth(job.start, locale)} — {job.end ? formatMonth(job.end, locale) : t.experience.present}
-                {job.mode && <> · {tr(job.mode, locale)}</>}
-              </p>
-              <h3 className="mt-2 text-2xl font-semibold">
-                {job.role} <span className="font-normal text-muted">@ {job.company}</span>
-              </h3>
-              {job.description && <p className="mt-2 max-w-prose text-muted">{tr(job.description, locale)}</p>}
-              <ul className="mt-4 max-w-prose list-[square] space-y-1.5 pl-5 marker:text-accent">
-                {tr(job.highlights, locale).map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-              <p className="mt-4 flex flex-wrap gap-2">
-                {job.stack.map((s) => (
-                  <span key={s} className="chip">
-                    {s}
-                  </span>
-                ))}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* PROJECTS */}
-      <Section id="projects" index="03" title={t.projects.title} intro={t.projects.intro} band={<ProjectWall />}>
-        <PointerFx />
-        <ol className="grid gap-4">
-          {projects.map((p, i) => (
-            <li
-              key={p.slug}
-              data-spot
-              style={{ "--i": i } as CSSProperties}
-              className="reveal reveal-stagger spot group relative p-6 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10"
-            >
-              <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="kicker">
-                  03.{i + 1} — {tr(p.kind, locale)}
-                </p>
-                <p className="kicker">{t.projects.privateCode}</p>
-              </div>
-              <h3 className="mt-4 font-mono text-3xl font-medium uppercase sm:text-5xl">
-                <Link href={`/${locale}/projects/${p.slug}`} className="after:absolute after:inset-0 hover:text-accent">
-                  <Scramble text={tr(p.title, locale)} trigger="view" />
-                  <span className="sr-only">{tr(p.title, locale)} — {t.projects.caseStudy}</span>
-                </Link>
-              </h3>
-              <p className="mt-4 max-w-3xl text-lg text-muted">{tr(p.tagline, locale)}</p>
-              <p className="mt-6 flex flex-wrap gap-2">
-                {p.stack.map((s) => (
-                  <span key={s} className="chip">
-                    {s}
-                  </span>
-                ))}
-              </p>
-              <div className="mt-8 space-y-5">
-                <RepoMeta project={p} locale={locale} />
-                <p className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <span className="link-mono text-accent" aria-hidden="true">
-                    {t.projects.caseStudy} →
-                  </span>
-                  {p.demo ? (
-                    <a href={p.demo} className="link-mono" rel="noopener noreferrer" target="_blank">
-                      {t.projects.demo} ↗
-                    </a>
-                  ) : (
-                    p.demoTodo && <Todo>{tr(p.demoTodo, locale)}</Todo>
-                  )}
-                </p>
-              </div>
-              </div>
-              {p.media && (
-                <div className="mt-8 lg:mt-0">
-                  <LensImage src={p.media} alt={t.projects.capture(tr(p.title, locale))} />
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* SKILLS */}
-      <Section id="skills" index="04" title={t.skills.title} intro={t.skills.intro}>
-        <figure className="mb-14">
-          <figcaption className="kicker mb-3">{t.skills.ownCode}</figcaption>
-          <div className="flex h-10 w-full overflow-hidden border border-ink">
-            {skills.languages.map((l, i) => (
-              <span
-                key={l.name}
-                style={{ width: `${l.percent}%` }}
-                className={`flex items-center overflow-hidden px-2 font-mono text-xs whitespace-nowrap ${i === 0 ? "bg-ink text-paper" : i === 1 ? "bg-accent text-paper" : "bg-paper-2"}`}
-              >
-                {i === 0 && `${l.name} ${Math.round(l.percent)}%`}
-              </span>
-            ))}
+      <section id="about" aria-labelledby="about-title" className="wrap section-d">
+        <div className="card grid items-center gap-12 p-5 sm:p-7 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+          <Image src={portrait} alt={t.about.portrait(profile.name)} sizes="(min-width: 768px) 24rem, 100vw" className="aspect-[4/5] w-full rounded-xl object-cover" />
+          <div>
+            <p id="about-title" className="eyebrow">
+              {d.about.eyebrow}
+            </p>
+            <p className="mt-3.5 text-[clamp(1.375rem,2vw,1.75rem)] leading-[1.35] font-medium tracking-[-0.015em]">{summary.slice(0, cut)}</p>
+            <p className="mt-4 max-w-[60ch] leading-relaxed text-body">{summary.slice(cut).trim()}</p>
+            <dl className="mt-7 grid gap-3 sm:grid-cols-3">
+              <Fact term={d.about.location}>
+                {t.hero.based} · {d.about.tz}
+              </Fact>
+              <Fact term={d.about.languages}>
+                {profile.languages.map((l) => `${tr(l.name, locale)} ${tr(l.level, locale).split(" (")[0]!.toLowerCase()}`).join(" · ")}
+              </Fact>
+              <Fact term={d.about.education}>
+                {profile.education.map((e) => `${tr(e.degree, locale)}, ${e.institution}`).join(" · ")}
+              </Fact>
+            </dl>
           </div>
-          <p className="mt-2 font-mono text-xs text-muted">{skills.languages.map((l) => `${l.name} ${Math.round(l.percent)}%`).join(" · ")}</p>
-        </figure>
-
-        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.groups.map((g) => (
-            <section key={g.name.en} aria-labelledby={`g-${g.name.en}`}>
-              <h3 id={`g-${g.name.en}`} className="kicker mb-4 border-b border-ink pb-2 text-ink">
-                {tr(g.name, locale)}
-              </h3>
-              <ul className="space-y-3">
-                {g.items.map((item) => (
-                  <li key={tr(item.name, "en")}>
-                    <span className="font-medium">{tr(item.name, locale)}</span>
-                    <Evidence item={item} locale={locale} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
         </div>
-      </Section>
+      </section>
+
+      {/* STACK */}
+      <section id="skills" aria-labelledby="skills-title" className="wrap section-d">
+        <p className="eyebrow">{d.stack.eyebrow}</p>
+        <h2 id="skills-title" className="h2-d mb-8">
+          {d.stack.title}
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.groups.map((g) => (
+            <li key={tr(g.name, locale)} className="card p-[18px]">
+              <p className="text-[15px] font-semibold">{tr(g.name, locale)}</p>
+              <p className="mt-3 flex flex-wrap gap-1.5">
+                {g.items.map((item) => (
+                  <span key={tr(item.name, locale)} className="tag">
+                    {tr(item.name, locale)}
+                  </span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* CONTACT */}
-      <Section id="contact" index="05" title={t.contact.title} intro={t.contact.lead}>
-        <a
-          href={`mailto:${profile.contact.email}`}
-          className="block break-all font-mono text-[clamp(1.5rem,5.5vw,4.5rem)] leading-tight font-medium underline decoration-rule decoration-2 underline-offset-8 hover:decoration-accent"
-        >
-          <Scramble text={profile.contact.email} trigger="view" />
-          <span className="sr-only">{profile.contact.email}</span>
-        </a>
-        <ul className="mt-12 flex flex-wrap gap-4">
-          <li>
-            <a href={profile.contact.linkedin} className="btn" rel="noopener noreferrer" target="_blank">
+      <section id="contact" aria-labelledby="contact-title" className="wrap section-d">
+        <div className="flex flex-wrap items-end justify-between gap-8 rounded-3xl bg-ink p-[clamp(2rem,5vw,4.5rem)] text-paper">
+          <div>
+            <p className="eyebrow text-accent-soft">{d.contact.eyebrow}</p>
+            <h2 id="contact-title" className="mt-3.5 max-w-[18ch] text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+              {d.contact.title}
+            </h2>
+            <a
+              href={`mailto:${profile.contact.email}`}
+              className="mt-5 inline-block text-[clamp(1.25rem,2vw,1.625rem)] break-all text-paper underline decoration-accent-soft underline-offset-[6px] hover:text-accent-soft"
+            >
+              {profile.contact.email}
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <CopyEmail email={profile.contact.email} label={d.contact.copy} done={d.contact.copied} className="btn-d border-paper bg-paper text-ink hover:bg-paper-2" />
+            <a href={profile.contact.linkedin} className="btn-d border-muted text-paper hover:bg-white/10" rel="noopener noreferrer" target="_blank">
               LinkedIn ↗
             </a>
-          </li>
-          <li>
-            <a href={profile.contact.github} className="btn" rel="noopener noreferrer" target="_blank">
+            <a href={profile.contact.github} className="btn-d border-muted text-paper hover:bg-white/10" rel="noopener noreferrer" target="_blank">
               GitHub ↗
             </a>
-          </li>
-          <li>
-            <a href={profile.contact.cv} download className="btn btn-solid">
-              {t.contact.cv} ↧
-            </a>
-          </li>
-        </ul>
-      </Section>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
 
-function Section({ id, index, title, intro, band, children }: { id: string; index: string; title: string; intro?: string; band?: ReactNode; children: ReactNode }) {
-  const header = (
-    <header className="mb-14 grid gap-4 sm:grid-cols-[8rem_1fr]">
-      <p className="kicker pt-3">{index} /</p>
-      <div>
-        <h2 id={`${id}-title`} className="font-mono text-4xl font-medium uppercase sm:text-6xl">
-          <Scramble text={title} trigger="view" />
-          <span className="sr-only">{title}</span>
-        </h2>
-        {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
-      </div>
-    </header>
-  );
-  if (!band) {
+/** Browser frame with the lens for web projects; three phone frames for the mobile app. */
+function ProjectVisual({ project, locale, t }: { project: Project; locale: Locale; t: Dict }) {
+  const title = tr(project.title, locale);
+  if (project.media) {
     return (
-      <section id={id} aria-labelledby={`${id}-title`} className="wrap border-t border-ink py-24 sm:py-32">
-        {header}
-        {children}
-      </section>
+      <div className="browser">
+        <div className="browser-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <b>{project.demo ? new URL(project.demo).host : project.slug}</b>
+        </div>
+        <Deferred className="aspect-[16/10]">
+          <LensImage src={project.media} alt={t.projects.capture(title)} />
+        </Deferred>
+      </div>
     );
   }
-  // Full-bleed dark band behind the heading; the scrim keeps the text AA over the captures.
+  // shortcut: empty phone frames until the Dos llaves captures exist; swap in real screens then.
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-ink pb-24 sm:pb-32">
-      <div className="relative isolate mb-14 overflow-hidden bg-ink text-paper">
-        {band}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink from-25% via-ink/80 to-ink/30" />
-        <div className="wrap relative pt-24 pb-10 sm:pt-32 sm:pb-16 [&_.kicker]:text-paper/75 [&_p]:text-paper/85">{header}</div>
-      </div>
-      <div className="wrap">{children}</div>
-    </section>
+    <div className="relative flex aspect-[16/10] items-end justify-center gap-4 overflow-hidden rounded-xl bg-paper-2 px-4 pt-5">
+      {[40, 16, 40].map((drop, i) => (
+        <div key={i} aria-hidden="true" className="phone w-[26%]" style={{ marginBottom: -drop }}>
+          <div className="aspect-[9/19.5] bg-ink" />
+        </div>
+      ))}
+      <p className="label absolute top-4 left-4 rounded-md bg-card/90 px-2 py-1">{t.d.work.soon}</p>
+    </div>
+  );
+}
+
+function ProjectText({ project, locale, size }: { project: Project; locale: Locale; size?: "lg" }) {
+  return (
+    <>
+      <p className="flex flex-wrap gap-1.5">
+        {tr(project.kind, locale)
+          .split(" · ")
+          .map((k) => (
+            <span key={k} className="tag">
+              {k.charAt(0).toUpperCase() + k.slice(1)}
+            </span>
+          ))}
+      </p>
+      <h3 className={size === "lg" ? "mt-4 text-3xl font-semibold tracking-[-0.025em]" : "mt-3.5 text-[1.625rem] font-semibold tracking-[-0.02em]"}>{tr(project.title, locale)}</h3>
+      <p className={`mt-3 leading-relaxed text-body ${size === "lg" ? "text-[17px]" : ""}`}>{tr(project.tagline, locale)}</p>
+      <p className="label mt-4">{project.stack.slice(0, 4).join(" · ")}</p>
+    </>
+  );
+}
+
+function ProjectLinks({ project, locale, t }: { project: Project; locale: Locale; t: Dict }) {
+  return (
+    <div className="mt-auto flex flex-wrap gap-2.5 pt-6">
+      <Link href={`/${locale}/projects/${project.slug}`} className="btn-d btn-d-solid">
+        {t.projects.caseStudy}
+        <span className="sr-only"> — {tr(project.title, locale)}</span>
+      </Link>
+      {project.demo && (
+        <a href={project.demo} className="btn-d" rel="noopener noreferrer" target="_blank">
+          {t.d.work.demo} ↗<span className="sr-only"> — {tr(project.title, locale)}</span>
+        </a>
+      )}
+    </div>
   );
 }
 
 function Fact({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <div className="border-t border-rule pt-3">
-      <dt className="kicker mb-1">{term}</dt>
-      <dd>{children}</dd>
+    <div className="rounded-xl bg-paper p-3.5">
+      <dt className="label">{term}</dt>
+      <dd className="mt-1.5 text-[15px] leading-snug">{children}</dd>
     </div>
   );
-}
-
-type SkillItem = (typeof skills.groups)[number]["items"][number];
-
-function Evidence({ item, locale }: { item: SkillItem; locale: Locale }) {
-  const t = dictionaries[locale].skills;
-  const shortName = (slug: string) => projects.find((p) => p.slug === slug)?.short ?? slug;
-  const parts = [
-    ...("projects" in item && item.projects ? item.projects.map(shortName) : []),
-    ...("companies" in item && item.companies ? item.companies : []),
-    ...("otherRepos" in item && item.otherRepos ? [t.more(item.otherRepos)] : []),
-    ...("cv" in item && item.cv ? [t.cv] : []),
-  ];
-  return <span className="block font-mono text-xs text-muted">{parts.join(" · ")}</span>;
 }
