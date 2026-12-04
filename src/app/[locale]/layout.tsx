@@ -13,8 +13,10 @@ import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
-// Mono is only used for small labels: not preloaded, so it never competes with the hero.
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
+// Mono is not preloaded, so it never competes with the hero portrait. display "optional": if it is not
+// ready for the first render it is skipped for that load, so a late swap cannot shift the case-study
+// headings (measured CLS 0.2 with the default "swap").
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false, display: "optional" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
