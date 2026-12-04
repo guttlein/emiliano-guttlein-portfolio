@@ -42,8 +42,10 @@ src/
   lib/content.ts             Carga y normaliza el contenido; formato de fechas y lenguajes
   lib/github.ts              getRepoStats(): API de GitHub con caché de 24 h y fallback
   lib/og.tsx                 Plantilla común de imágenes Open Graph
-  components/                Scramble (efecto del hero), RepoMeta, LanguageSwitch, Todo
-  assets/                    Fuente de las OG, portrait.jpg (Sobre mí) y portrait-og.jpg (OG de la home)
+  components/                HeroPortraitReveal, ProjectWall, LensImage, PointerFx, Deferred,
+                             CopyEmail, MobileMenu, LanguageSwitch, RepoMeta, Scramble, Todo
+  assets/                    Fuente de las OG, portrait-hero.jpg (hero), portrait.jpg (Sobre mí), portrait-og.jpg (OG)
+public/projects/             Capturas de las demos y de la app (collage y tarjetas)
   app/[locale]/              Layout raíz, home, 404, OG de la home
   app/[locale]/projects/[slug]/  Caso de estudio + su imagen OG
   app/sitemap.ts, robots.ts
@@ -52,7 +54,7 @@ src/
 Flujo de datos de un proyecto:
 
 ```
-content/projects.json ──► lib/content.ts ──► page.tsx (Server Component)
+content/projects.json ──► lib/content.ts ──► projects/[slug]/page.tsx (caso de estudio)
                                                 │
                                                 ▼
                          <RepoMeta> ──► getRepoStats(githubId, fallback)
@@ -70,23 +72,29 @@ content/projects.json ──► lib/content.ts ──► page.tsx (Server Compon
 5. **Casos de estudio en MDX** con `@next/mdx` e import dinámico por `slug` y `locale`, prerenderizados con `generateStaticParams`. Estructura fija: problema, qué hace, decisiones, resultado y pendientes. Como `dynamicParams` no existe con Cache Components, la página exporta `ensureStatic = "navigation"`: un slug inexistente espera el render completo y `notFound()` devuelve un 404 real (sin eso, el shell empieza a transmitirse y queda 200 + `noindex`).
 6. **"No inventar datos" como regla de producto.** Lo que no surge del CV, LinkedIn o GitHub se muestra en el sitio como TODO visible (componente `<Todo>`, estilo de nota amarilla) en vez de rellenarse.
 7. **Imágenes OG dinámicas con `next/og`** para la home y cada proyecto, en ambos idiomas. Tienen `generateStaticParams`, así que se generan en el build. La fuente se lee de `src/assets/`, sin depender de la red. La de la home suma el retrato. El cuadrado rojo se dibuja como un `div` porque el carácter `■` no está en la fuente.
-8. **Retrato "impreso" sobre el papel.** `portrait.jpg` es un recorte con el fondo llevado a blanco puro (255). En «Sobre mí», `mix-blend-mode: multiply` va en el `<figure>` y no en el `<img>`: la animación y el sticky crean un contexto de apilamiento, y dentro de él la imagen solo vería transparencia. Así el blanco se vuelve color papel. `next/og` ignora `mix-blend-mode`, así que la OG usa `portrait-og.jpg`, con el papel (#f2efe8) ya aplicado. Para cambiar la foto: reemplazar `portrait.jpg` manteniendo el fondo blanco puro y regenerar `portrait-og.jpg` multiplicándola por #f2efe8 (por ejemplo, con `sharp` y `blend: "multiply"`).
-9. **Efecto del hero ("signal scramble") sin costo de accesibilidad ni SEO.** El HTML del servidor ya trae el texto final (sirve sin JS y para buscadores). El efecto es `aria-hidden` y un `sr-only` aporta el nombre accesible; respeta `prefers-reduced-motion`. Las animaciones al hacer scroll usan CSS `animation-timeline: view()` como mejora progresiva, sin JS.
+8. **Retratos.** `portrait-hero.jpg` (4:5, cara y hombros) va en el hero y `portrait.jpg` en «Sobre mí»; los dos son la foto con el cielo llevado a blanco puro. `next/og` ignora `mix-blend-mode`, así que la OG usa `portrait-og.jpg`, con el papel (#f2efe8) ya multiplicado. Para cambiar la foto: reemplazar los recortes y regenerar `portrait-og.jpg` multiplicándola por #f2efe8 (por ejemplo, con `sharp` y `blend: "multiply"`).
+9. **Efectos de la home (dirección D) sin costo de accesibilidad ni SEO.** El HTML del servidor siempre trae el estado final, así que sin JS, con `prefers-reduced-motion` o en pantallas chicas se ve directo.
+   - *Hero:* «Emiliano [retrato] Guttlein.» se abre una vez por sesión. Un script en `<head>` pone `html[data-intro="wait"]` (estado cerrado) desde el primer paint, y un script después del `<h1>` lo pasa a `"play"` cuando el retrato está decodificado: en Vercel el primer AVIF se genera on demand y, con un timer fijo, el marco se abría vacío. Al pasar el mouse por el nombre se repite (`.hero-replay`). El nombre accesible va en un `sr-only`.
+   - *Collage:* columnas con deriva continua en sentidos opuestos (CSS). El panel usa `overflow: clip`: con `hidden` se volvía contenedor de scroll y congelaba cualquier timeline.
+   - *Lupa y spotlight:* un solo listener de `pointermove` (`PointerFx`, menos de 1 KB) setea `--x/--y/--w`; la lupa es un vidrio de 180 px con la captura al doble, y el borde de las tarjetas es un `radial-gradient` en `border-box`. Solo con punteros finos; la lupa se oculta con foco de teclado.
+   - *Entrada de tarjetas:* `animation-timeline: view()` con el rango desplazado por índice (los delays en ms no aplican a timelines de scroll).
 10. **Analytics y Speed Insights solo en Vercel** (`process.env.VERCEL`): localmente sus scripts devuelven 404 y ensucian la consola y la auditoría.
-11. **Performance.** Se carga una sola variante de IBM Plex Mono (500) y Plex Sans no se precarga (es texto de cuerpo con `display: swap`). Con eso la home pasó de 94 a 96–97 en Lighthouse mobile. Se probó `experimental.inlineCss` y se descartó: el HTML pasó de 18 a 31 KB (el CSS queda duplicado en el payload RSC) sin mejorar el LCP.
+11. **Performance.** Geist se precarga; Geist Mono no, porque solo se usa en etiquetas chicas. El retrato del hero va con `preload` y AVIF (`images.formats`): en mobile es el LCP. El collage y las capturas de las tarjetas se renderizan recién cuando entran en pantalla (`Deferred`, con `IntersectionObserver`): quedaban dentro del margen de lazy-load de Chrome, se descargaban junto con el retrato y bajaban Performance de 96 a 93. Se probaron `content-visibility` y `experimental.inlineCss`, y se descartaron: el primero no frenaba las descargas (el collage está pegado al borde de la pantalla) y el segundo duplicaba el CSS en el payload RSC (HTML de 18 a 31 KB) sin mejorar el LCP.
 
 ## Calidad
 
 - **CI** (`.github/workflows/ci.yml`): lint, typecheck y build en cada PR y en cada push a `main`. El build corre sin token a propósito, para garantizar que el fallback alcanza.
-- **Lighthouse mobile** (build de producción local, datos de respaldo):
+- **Lighthouse mobile** (Lighthouse 12, build de producción local, datos de respaldo, diseño D). La simulación depende de la CPU de la máquina: los 93 salieron de corridas con la CPU un 30% más lenta (`benchmarkIndex` ~1900 contra ~2700).
 
   | Página | Performance | Accesibilidad | Buenas prácticas | SEO |
   | --- | --- | --- | --- | --- |
-  | `/es` | 96–97 | 100 | 100 | 100 |
-  | `/en` | 96 | 100 | 100 | 100 |
-  | `/es/projects/optica-3d` | 95–97 | 100 | 100 | 100 |
-  | `/es/projects/nephalem-codex` | 97 | 100 | 100 | 100 |
-  | `/en/projects/dos-llaves` | 96–97 | 100 | 100 | 100 |
+  | `/es` | 93–96 | 100 | 100 | 100 |
+  | `/en` | 93–96 | 100 | 100 | 100 |
+  | `/es/projects/optica-3d` | 93 | 100 | 100 | 100 |
+  | `/es/projects/nephalem-codex` | 96–97 | 100 | 100 | 100 |
+  | `/en/projects/dos-llaves` | 95–98 | 100 | 100 | 100 |
+
+  CLS 0 en todas. Geist Mono usa `display: "optional"`: con `swap`, su carga tardía corría los títulos de los casos de estudio (CLS 0,2).
 
 - **Teclado:** skip link a `#main`, foco visible (outline rojo) en todos los controles, orden de foco = orden visual, tarjetas de proyecto con un único link principal más los secundarios.
 

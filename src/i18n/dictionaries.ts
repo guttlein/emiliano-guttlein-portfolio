@@ -25,6 +25,7 @@ const es = {
     commits: (n: number) => (n === 1 ? "1 commit" : `${n} commits`),
     privateCode: "Código privado",
     caseStudy: "Caso de estudio",
+    capture: (title: string) => `Captura de ${title}`,
     demo: "Ver demo",
     github: "Datos en vivo de GitHub · revalidados cada 24 h",
     fallback: "Datos de respaldo (GitHub no disponible)",
@@ -46,6 +47,18 @@ const es = {
   footer: "Hecho con Next.js, TypeScript y Tailwind. Contenido verificado contra CV, LinkedIn y GitHub.",
   todoLabel: "Pendiente de completar",
   notFound: { title: "Página no encontrada", back: "Volver al inicio" },
+  // Direction D (home redesign).
+  d: {
+    menu: "Menú",
+    statement: "Construyo productos web y mobile con React y TypeScript",
+    stats: { exp: "Experiencia", years: "años", since: "Desde", react: "en React / RN", stack: "Stack principal", led: "Lideré frontend para", now: "Hoy", fudo: "SaaS gastronómico y fintech" },
+    work: { eyebrow: "Proyectos", title: "Trabajo seleccionado", note: "Repos privados · demos y casos públicos", hard: "Lo difícil", demo: "Demo", soon: "Capturas de la app en camino" },
+    exp: { eyebrow: "Experiencia", title: (years: string) => `${years} años construyendo producto`, lead: "Fintech, telecomunicaciones, entretenimiento y SaaS gastronómico.", cv: "CV completo (PDF)", present: "hoy", toggle: "Ver detalle" },
+    about: { eyebrow: "Sobre mí", location: "Ubicación", tz: "GMT−3", languages: "Idiomas", education: "Formación" },
+    stack: { eyebrow: "Stack", title: "Con qué trabajo" },
+    contact: { eyebrow: "Contacto", title: "¿Construimos algo juntos?", copy: "Copiar email", copied: "Email copiado" },
+    footer: "Next.js · TypeScript · Tailwind",
+  },
 };
 
 const en: typeof es = {
@@ -73,6 +86,7 @@ const en: typeof es = {
     commits: (n: number) => (n === 1 ? "1 commit" : `${n} commits`),
     privateCode: "Private code",
     caseStudy: "Case study",
+    capture: (title: string) => `Screenshot of ${title}`,
     demo: "Open demo",
     github: "Live GitHub data · revalidated every 24 h",
     fallback: "Fallback data (GitHub unavailable)",
@@ -94,6 +108,17 @@ const en: typeof es = {
   footer: "Built with Next.js, TypeScript and Tailwind. Content checked against CV, LinkedIn and GitHub.",
   todoLabel: "To be completed",
   notFound: { title: "Page not found", back: "Back home" },
+  d: {
+    menu: "Menu",
+    statement: "I build web and mobile products with React and TypeScript",
+    stats: { exp: "Experience", years: "years", since: "Since", react: "with React / RN", stack: "Core stack", led: "Led frontend for", now: "Now", fudo: "Restaurant SaaS and fintech" },
+    work: { eyebrow: "Projects", title: "Selected work", note: "Private repos · public demos and case studies", hard: "The hard part", demo: "Demo", soon: "App screenshots coming soon" },
+    exp: { eyebrow: "Experience", title: (years: string) => `${years} years building product`, lead: "Fintech, telecom, entertainment and restaurant SaaS.", cv: "Full CV (PDF)", present: "now", toggle: "Show details" },
+    about: { eyebrow: "About", location: "Location", tz: "GMT−3", languages: "Languages", education: "Education" },
+    stack: { eyebrow: "Stack", title: "What I work with" },
+    contact: { eyebrow: "Contact", title: "Shall we build something together?", copy: "Copy email", copied: "Email copied" },
+    footer: "Next.js · TypeScript · Tailwind",
+  },
 };
 
 export const dictionaries: Record<Locale, typeof es> = { es, en };

@@ -1,6 +1,10 @@
 [
   {
     "slug": "optica-3d",
+    "hard": {
+      "es": "3D sin castigar mobile: póster estático y three.js en un chunk que carga con la primera interacción.",
+      "en": "3D without hurting mobile: a static poster, with three.js in a chunk that loads on first interaction."
+    },
     "short": "Óptica",
     "githubId": 1470677536,
     "title": {
@@ -28,7 +32,7 @@
     ],
     "demo": "https://optica-mutual.vercel.app",
     "demoTodo": null,
-    "media": null,
+    "media": "/projects/optica-home.webp",
     "fallback": {
       "pushedAt": "2026-11-24T19:12:22Z",
       "commits": 1,
@@ -67,7 +71,7 @@
     ],
     "demo": "https://nephalem-codex.vercel.app",
     "demoTodo": null,
-    "media": null,
+    "media": "/projects/nephalem-map.webp",
     "fallback": {
       "pushedAt": "2026-07-20T21:10:56Z",
       "commits": 79,
@@ -81,6 +85,7 @@
   },
   {
     "slug": "dos-llaves",
+    "screens": ["/projects/dos-llaves-descubrir.webp"],
     "short": "Dos llaves",
     "githubId": 1309857033,
     "title": {
@@ -96,7 +101,7 @@
       "en": "Tinder-style rental app for Argentina: tenants swipe listings, owners accept, they chat, and the exact address is revealed only once a visit is confirmed."
     },
     "stack": [
-      "Expo SDK 57",
+      "Expo SDK 58",
       "Expo Router",
       "React Native",
       "TypeScript strict",
